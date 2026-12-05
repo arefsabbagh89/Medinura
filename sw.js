@@ -2,7 +2,7 @@
    - Offline: App-Seite (mit allen Tipps und Quizfragen), Manifest und Icons werden zwischengespeichert.
    - Aktualisierung: Bei Internetverbindung wird immer zuerst die neueste Seite geladen (Netzwerk zuerst),
      der Zwischenspeicher dient nur als Rückfall. Neue Version des Service Workers übernimmt sofort. */
-var VERSION = "medinura-v1";
+var VERSION = "medinura-v3";
 var CORE = [
   "./",
   "./index.html",
