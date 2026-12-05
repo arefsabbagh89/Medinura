@@ -1,0 +1,1083 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0C2B4A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MEDINURA">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Medinura</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+/* Layout: dunkles Teal-Kopfband mit Mondsichel und Countdown, darunter ein ruhiger Einspalter mit fünf Bereichen und fester Navigation unten. Logische CSS-Eigenschaften, damit Arabisch (RTL) sauber spiegelt. */
+:root {
+  --bg: #F4F8F8;
+  --surface: #FFFFFF;
+  --ink: #12263A;
+  --muted: #4D6275;
+  --line: #D6E2E4;
+  --accent: #0B7F7D;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #E0F0F0;
+  --critical: #A8231C;
+  --critical-bg: #FCECEA;
+  --critical-line: #F2C4BF;
+  --hero: #0C2B4A;
+  --hero-ink: #EAF2F6;
+  --hero-muted: #A9C3D2;
+  --lamp: #E8B74D;
+  --font-body: "Inter", "Noto Sans Arabic", system-ui, sans-serif;
+  --font-head: "Cairo", "Inter", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0A1420; --surface: #101D2C; --ink: #E4ECF3; --muted: #9DB0C2; --line: #223548;
+    --accent: #3CC2BD; --accent-ink: #062321; --accent-soft: #12343A;
+    --critical: #FF9D94; --critical-bg: #3A1D1B; --critical-line: #6A3430;
+    --hero: #0A2038; --hero-ink: #EAF2F6; --hero-muted: #9DB8C8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0A1420; --surface: #101D2C; --ink: #E4ECF3; --muted: #9DB0C2; --line: #223548;
+  --accent: #3CC2BD; --accent-ink: #062321; --accent-soft: #12343A;
+  --critical: #FF9D94; --critical-bg: #3A1D1B; --critical-line: #6A3430;
+  --hero: #0A2038; --hero-ink: #EAF2F6; --hero-muted: #9DB8C8;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+.wrap { max-width: 680px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.t { direction: ltr; unicode-bidi: isolate; display: inline-block; font-variant-numeric: tabular-nums; }
+
+/* Kopfband */
+.hero { background: var(--hero); color: var(--hero-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 16px); padding-bottom: 22px; }
+.hero-in { position: relative; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.badge { font-size: 12px; letter-spacing: .04em; color: var(--hero-muted); border: 1px solid rgba(234,242,246,.28); border-radius: 999px; padding: 3px 10px; }
+.seg { display: inline-flex; border: 1px solid rgba(234,242,246,.35); border-radius: 999px; padding: 2px; }
+.seg button { background: transparent; border: 0; color: var(--hero-ink); border-radius: 999px; padding: 3px 10px; min-height: 28px; font-size: 12.5px; }
+.seg button[aria-pressed="true"] { background: var(--lamp); color: #2A1E00; font-weight: 600; }
+h1 { font-family: var(--font-head); font-weight: 700; font-size: clamp(1.75rem, 7vw, 2.5rem); line-height: 1.15; margin: 0; text-wrap: balance; }
+.sub { margin: 8px 0 0; color: var(--hero-muted); }
+.eb { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
+.eb-ic { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(145deg, #F3CF7A, #D89E2E); display: grid; place-items: center; flex: none; }
+.eb-ic svg { width: 30px; height: 30px; }
+.eb-t { color: var(--lamp); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: 1.05rem; }
+.eb-s { color: var(--hero-ink); font-size: 1.05rem; }
+.count { margin-top: 18px; display: flex; align-items: center; gap: 14px; background: rgba(234,242,246,.07); border: 1px solid rgba(234,242,246,.22); border-radius: 22px; padding: 16px 18px; }
+.count-text b { display: block; font-size: 1.2rem; font-weight: 600; }
+.count-text small { display: block; margin-top: 4px; color: var(--hero-muted); font-size: .9rem; }
+.cal { width: 30px; height: 30px; margin-inline-start: auto; flex: none; fill: none; stroke: var(--lamp); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.num { font-family: var(--font-head); font-weight: 700; font-size: 3rem; line-height: 1; color: var(--lamp); font-variant-numeric: tabular-nums; }
+.count-text { min-width: 0; }
+.logo { display: block; width: 180px; max-width: 60%; height: auto; margin: 4px auto 6px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#draft { display: inline-block; margin-top: 8px; }
+.mark { width: 52px; height: 52px; flex: none; }
+.mark .ring { fill: none; stroke: var(--lamp); stroke-width: 1.6; }
+.mark .cr { fill: var(--lamp); }
+.mark .pl { fill: var(--hero-ink); }
+.hero.compact .eb, .hero.compact .count { display: none; }
+.hero.compact .logo { width: 110px; margin-top: 2px; }
+
+/* Inhalt */
+main { display: flex; flex-direction: column; gap: 24px; padding-top: 20px; padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+h2 { font-family: var(--font-head); font-size: 1.25rem; margin: 0 0 12px; }
+.lead { margin: 0 0 14px; color: var(--muted); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.card > p { margin: 0 0 12px; color: var(--muted); }
+.card > p:last-child { margin-bottom: 0; }
+
+.alert { display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--critical-bg); border: 1px solid var(--critical-line); border-radius: 12px; padding: 14px 16px; }
+.alert strong { color: var(--critical); font-family: var(--font-head); font-size: 1.1rem; }
+.alert p { margin: 2px 0 0; min-width: 0; }
+.alert button { background: var(--critical); color: var(--critical-bg); border: 0; border-radius: 8px; padding: 10px 14px; min-height: 44px; font-weight: 600; }
+
+.stack { display: flex; flex-direction: column; gap: 10px; }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 14px 16px; min-height: 56px; cursor: pointer; font-family: var(--font-head); font-weight: 600; font-size: 1.05rem; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; width: 9px; height: 9px; margin-inline-start: auto; border-inline-end: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); flex: none; }
+details[open] > summary::after { transform: rotate(-135deg); }
+details[open] > summary { border-bottom: 1px solid var(--line); }
+details.emergency > summary { color: var(--critical); }
+.body { padding: 12px 16px 16px; }
+.body ul { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 10px; }
+.body li::marker { color: var(--accent); }
+.body p { margin: 0 0 10px; }
+.body p:last-child { margin: 0; }
+
+.drink { padding: 18px; background: var(--accent-soft); border-radius: 22px; }
+.dh { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+.dh h2 { margin: 0; font-size: 1.5rem; }
+.dh p { margin: 2px 0 0; color: var(--muted); }
+.ring { position: relative; width: 210px; height: 210px; margin: 8px auto 6px; }
+.ring svg { width: 100%; height: 100%; display: block; }
+.rbg { fill: none; stroke: var(--line); stroke-width: 9; }
+.rfg { fill: none; stroke: var(--accent); stroke-width: 9; stroke-linecap: round; transition: stroke-dashoffset .4s; }
+.rin { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 1px; }
+.rdrop { width: 26px !important; height: 26px !important; fill: var(--accent); }
+.rin b { font-family: var(--font-head); font-size: 2.6rem; line-height: 1.1; }
+.rin small { color: var(--muted); font-size: .95rem; }
+.rin span { color: var(--accent); font-size: .95rem; margin-top: 4px; }
+.cnt { text-align: center; font-family: var(--font-head); font-weight: 600; font-size: 1.2rem; margin: 10px 0 14px; }
+.glasses { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.glass { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 0 8px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 18px; color: var(--muted); font-size: .85rem; min-width: 0; cursor: pointer; }
+.glass svg { width: 40px; height: 40px; fill: none; stroke: #8FA3AD; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.glass .wat, .glass .chk { display: none; }
+.glass[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.glass[aria-pressed="true"] svg { stroke: var(--accent); }
+.glass[aria-pressed="true"] .wat { display: block; fill: color-mix(in srgb, var(--accent) 45%, transparent); stroke: none; }
+.glass[aria-pressed="true"] .chk { display: block; stroke: #fff; stroke-width: 2.4; }
+.goal { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.goal span { flex: 1; font-weight: 600; }
+.gb { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--accent); background: var(--surface); color: var(--accent); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.goal b { min-width: 80px; text-align: center; }
+.wh { margin: 18px 0 8px; font-size: 1rem; }
+.week { display: flex; align-items: flex-end; gap: 8px; height: 90px; }
+.wb { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; }
+.wb i { display: block; width: 100%; max-width: 28px; min-height: 3px; background: var(--accent); border-radius: 6px 6px 2px 2px; }
+.wb small { color: var(--muted); }
+.stat h2 { margin: 0 0 12px; }
+.stg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+.sg { background: var(--accent-soft); border-radius: 14px; padding: 12px 4px; }
+.sg b { display: block; font-family: var(--font-head); font-size: 2rem; line-height: 1.1; }
+.sg small { color: var(--muted); }
+.sg.ok b { color: var(--accent); }
+.sg.bad b { color: #C0392B; }
+.info { margin-top: 14px; background: var(--surface); border-radius: 14px; padding: 14px 16px; }
+.tally { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+.tally strong { font-family: var(--font-head); font-size: 1.15rem; }
+.ghost { background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; min-height: 44px; color: var(--ink); }
+.solid { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 8px; padding: 10px 16px; min-height: 44px; font-weight: 600; }
+.btnlink { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.amounts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.amounts .wide { grid-column: 1 / -1; background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+.solid[disabled] { background: var(--line); color: var(--muted); cursor: default; }
+.note { margin-top: 12px; font-size: 14px; color: var(--muted); }
+
+.tcard { background: var(--hero); color: var(--hero-ink); border: 1px solid rgba(234,242,246,.18); border-radius: 22px; padding: 18px 20px; }
+.th { display: flex; align-items: center; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid rgba(234,242,246,.18); }
+.th b { font-family: var(--font-head); font-size: 1.2rem; font-weight: 600; }
+.th .td { margin-inline-start: auto; color: var(--hero-muted); font-size: .95rem; }
+.pin { width: 22px; height: 22px; fill: none; stroke: var(--lamp); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.tcols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: center; padding: 18px 0 14px; }
+.tcol svg { width: 34px; height: 34px; fill: none; stroke: var(--lamp); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.tcol small { display: block; color: var(--hero-muted); font-size: 1rem; margin-top: 2px; }
+.tcol b { display: block; font-family: var(--font-head); font-size: 2.3rem; line-height: 1.15; margin-top: 4px; }
+.prog2 { height: 8px; border-radius: 999px; background: rgba(234,242,246,.18); overflow: hidden; }
+.prog2 i { display: block; height: 100%; background: var(--lamp); border-radius: 999px; }
+.dd { margin: 14px 0; text-align: center; color: var(--hero-muted); }
+.lk { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; background: transparent; border: 0; border-top: 1px solid rgba(234,242,246,.18); padding: 14px 0 0; margin-top: 4px; color: var(--lamp); font: inherit; font-weight: 600; font-size: 1.05rem; min-height: 48px; cursor: pointer; }
+.lk svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+[dir="rtl"] .lk i { display: inline-block; transform: scaleX(-1); }
+.today { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 4px 0 12px; }
+.slot { background: var(--accent-soft); border-radius: 10px; padding: 12px 14px; min-width: 0; }
+.slot small { display: block; color: var(--muted); font-size: 13px; }
+.slot b { font-family: var(--font-head); font-size: 1.75rem; line-height: 1.2; display: block; }
+.dash { border: 1px dashed var(--accent); background: transparent; }
+
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field label { font-size: 14px; color: var(--muted); }
+.field select, .field input { width: 100%; min-height: 44px; padding: 8px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.tblwrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: start; padding: 8px 4px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+tr.special td { background: var(--accent-soft); }
+tr.special td:first-child { border-inline-start: 3px solid var(--lamp); }
+.tag { display: inline-block; margin-inline-start: 8px; padding: 1px 8px; border-radius: 999px; background: var(--lamp); color: #2A1E00; font-size: 12px; font-weight: 600; }
+tr.eid td { white-space: normal; }
+th { color: var(--muted); font-weight: 500; font-size: 13px; }
+tr.sel td { background: var(--accent-soft); font-weight: 600; }
+
+.prog { color: var(--muted); font-size: 14px; margin-bottom: 8px; }
+.q { font-family: var(--font-head); font-size: 1.2rem; font-weight: 600; margin: 0 0 14px; line-height: 1.4; }
+.opts { display: flex; flex-direction: column; gap: 10px; }
+.opt { text-align: start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; min-height: 52px; }
+.opt.ok { border: 2px solid var(--accent); background: var(--accent-soft); }
+.opt.bad { border: 2px solid var(--critical); background: var(--critical-bg); }
+.opt[disabled] { cursor: default; opacity: 1; color: var(--ink); }
+.fb { margin-top: 14px; }
+.fb strong { display: block; font-family: var(--font-head); }
+.fb p { margin: 4px 0 12px; color: var(--muted); }
+.score { font-family: var(--font-head); font-size: 2.25rem; font-weight: 700; color: var(--accent); }
+
+.check { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.check:last-of-type { border-bottom: 0; }
+.check input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--accent); flex: none; }
+.check span { min-width: 0; }
+.copybox { width: 100%; min-height: 140px; margin-top: 12px; padding: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.actions { display: flex; gap: 12px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+
+footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding-top: 16px; }
+footer p { margin: 0 0 6px; }
+.tl { background: none; border: 0; padding: 4px 0; color: var(--accent); font: inherit; text-decoration: underline; cursor: pointer; }
+.legal h3 { font-size: 1rem; margin: 18px 0 4px; }
+.legal p { margin: 0 0 8px; }
+.legal .nt { color: var(--muted); font-size: .9rem; }
+
+.search { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 999px; padding: 0 18px; min-height: 56px; }
+.search svg { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
+.search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: 1.05rem; min-height: 52px; }
+.search:focus-within { border-color: var(--accent); }
+#qres:empty { display: none; }
+.tipcard { background: var(--accent-soft); border: 1px solid var(--line); border-radius: 22px; padding: 20px; }
+.tk { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.tk svg { width: 20px; height: 20px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; }
+.teaser { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; color: var(--muted); font-size: 1.05rem; }
+.more { background: transparent; border: 0; padding: 4px 0; min-height: 44px; color: var(--accent); font: inherit; font-weight: 600; font-size: 1.05rem; display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+[dir="rtl"] .more i { display: inline-block; transform: scaleX(-1); }
+.tipmeta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.tipcard h2 { margin: 0 0 6px; }
+.tipcard p { margin: 0 0 10px; }
+.tipcard p:last-of-type { margin-bottom: 14px; }
+.lockedtip { border: 1px dashed var(--line); border-radius: 12px; padding: 12px 16px; color: var(--muted); background: transparent; }
+details.now { border-color: var(--accent); border-width: 2px; }
+.tlink { display: flex; align-items: center; gap: 12px; width: 100%; text-align: start; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; min-height: 56px; font-family: var(--font-head); font-weight: 600; font-size: 1.05rem; }
+.tlink { border-radius: 22px; padding: 14px 16px; min-height: 84px; }
+.tlink.em b, details.emergency > summary b { color: var(--critical); }
+.tile { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; flex: none; background: color-mix(in srgb, var(--tc) 14%, transparent); color: var(--tc); }
+.tile svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.tt b { font-family: var(--font-head); font-weight: 600; font-size: 1.15rem; line-height: 1.25; }
+.tt small { font-family: var(--font-body, inherit); font-weight: 400; font-size: 1rem; color: var(--muted); line-height: 1.3; }
+details.topic { border-radius: 22px; }
+details.topic > summary { padding: 14px 16px; min-height: 84px; gap: 14px; }
+details.topic > summary::after { transform: rotate(-45deg); }
+details.topic[open] > summary::after { transform: rotate(45deg); }
+[dir="rtl"] details.topic > summary::after, [dir="rtl"] .tlink::after { transform: rotate(45deg); }
+[dir="rtl"] details.topic[open] > summary::after { transform: rotate(-45deg); }
+.tlink::after { content: ""; width: 9px; height: 9px; margin-inline-start: auto; border-inline-end: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); flex: none; }
+:root[dir="rtl"] .tlink::after { transform: rotate(135deg); }
+
+/* Navigation */
+.nav { position: fixed; inset-inline: 0; bottom: 0; z-index: 20; background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: max(8px, env(safe-area-inset-left, 0px)); padding-right: max(8px, env(safe-area-inset-right, 0px)); }
+.nav ul { list-style: none; margin: 0 auto; padding: 0; max-width: 680px; display: grid; grid-template-columns: repeat(5, 1fr); }
+.nav button { width: 100%; min-height: 60px; background: transparent; border: 0; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; padding: 6px 2px; }
+.nav button[aria-current="page"] { color: var(--accent); font-weight: 600; }
+.nav svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 420px) {
+  .fields { grid-template-columns: 1fr; }
+  .slot b { font-size: 1.5rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .glass, .opt { transition: background-color .15s, border-color .15s, color .15s; }
+  summary::after { transition: transform .15s; }
+}
+
+.pwa h2 { margin: 0 0 6px; }
+.pwa p { margin: 0 0 12px; color: var(--muted); }
+.pwa .solid { width: 100%; }
+.pwahow { margin-top: 14px; }
+.pwahow summary { color: var(--accent); }
+.pwahow > :not(summary) { margin-inline: 16px; }
+.pwahow > ol:last-child { margin-bottom: 14px; }
+.pwahow h3 { font-size: 1rem; margin: 14px 0 4px; }
+.pwahow ol { padding-inline-start: 1.5em; }
+.pwahow li { margin: 2px 0; }
+@media (display-mode: standalone) { .pwa { display: none; } html { background: #0C2B4A; } }
+</style>
+
+</head>
+<body>
+<header class="hero start" id="hero">
+  <div class="wrap hero-in">
+    <div class="bar">
+      <div class="seg" role="group" aria-label="Sprache / اللغة">
+        <button type="button" id="btn-de" aria-pressed="true">Deutsch</button>
+        <button type="button" id="btn-ar" aria-pressed="false">العربية</button>
+      </div>
+    </div>
+    <img class="logo" alt="Medinura" width="460" height="300" src="data:image/webp;base64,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">
+    <h1 id="title" class="sr"></h1>
+    <div class="eb"><span class="eb-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><mask id="eb-cut"><rect width="48" height="48" fill="#fff"/><circle cx="30" cy="20" r="11" fill="#000"/></mask></defs><g transform="translate(1.5 0)"><circle cx="22" cy="25" r="14" fill="#2A1E00" mask="url(#eb-cut)"/><rect x="24.5" y="18.4" width="11" height="3.2" rx="1.6" fill="#2A1E00"/><rect x="28.4" y="14.5" width="3.2" height="11" rx="1.6" fill="#2A1E00"/></g></svg></span><div><div class="eb-t" id="ebT"></div><div class="eb-s" id="sub"></div></div></div>
+    <div class="count"><span class="num" id="num"></span><span class="count-text" id="countText"><b id="countT"></b><small id="countD"></small></span><svg class="cal" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg></div>
+  </div>
+</header>
+
+<main class="wrap" id="view" aria-live="off"></main>
+
+<nav class="nav" id="nav" aria-label="Navigation"></nav>
+
+<script>
+(function () {
+  /* Hier später den Link zur Warteliste eintragen (WhatsApp-Kanal oder Anmeldeformular). */
+  var WAITLIST_URL = "https://forms.gle/XcG51onMUXjnyMFE7";
+  /* Hier den PayPal-Link für freiwillige Unterstützung eintragen, zum Beispiel https://paypal.me/IhrName */
+  var SUPPORT_URL = "https://www.paypal.com/ncp/payment/T9RLAQBRN5YSW";
+  var RAMADAN_START = [2027, 2, 8];
+  var TARGET_GLASSES = 8, ML = 250;
+  var UNLOCK_ALL = false; /* true = alle 30 Tipps sichtbar (Pruefphase); vor Veroeffentlichung auf false */
+
+  var UI = {
+    de: {
+      dir: "ltr", draft: "Entwurf · fachliche Prüfung ausstehend", title: "Medinura", sub: "Ramadan Edition 2027 · Medizin, verständlich erklärt.", edition: "Ramadan Edition 2027", sub2: "Gesund durch den Ramadan", dateShort: "Voraussichtlich 8. Februar 2027", tipRead: "Jetzt lesen", searchPh: "Gesundheitsthemen suchen …", noRes: "Keine Treffer.", started: "Ramadan hat begonnen",
+      nav: { start: "Start", themen: "Themen", zeiten: "Zeiten", quiz: "Quiz", praxis: "Praxis" },
+      emTitle: "Notfall? Ruf 112", emText: "Starke Brustschmerzen, Atemnot oder Bewusstlosigkeit: sofort 112 anrufen.", emBtn: "Herzinfarkt-Warnzeichen",
+      todayH: "Heute", todayIn: "in", todayMore: "Alle Zeiten ansehen",
+      drinkH: "Trinkplan für den Abend", drinkSub: "Zwischen Iftar und Suhur verteilen. 1 Glas = 250 ml.", reset: "Zurücksetzen", drinkTitle: "Mein Trinkplan", goalL: "Trinkziel", weekH: "Letzte 7 Tage", drinkSub2: "Zwischen Iftar und Suhur", drinkOf: "von {n} ml", drinkLeft: "Noch {n} ml bis zum Trinkziel.", drinkDone: "Trinkziel erreicht.",
+      drinkNote: "Bei Herz- oder Nierenschwäche oder einer ärztlichen Trinkmengenbegrenzung gilt die Vorgabe Ihres Arztes.", glass: "Glas",
+      waitH: "Die vollständige App", waitText: "Die große Version mit mehr Themen und Sprachen kommt. Tragen Sie sich ein und erfahren Sie als Erste oder Erster vom Start.", waitBtn: "Auf die Warteliste", waitSoon: "Anmeldung startet in Kürze",
+      topicsH: "Gesundheit entdecken", topicSearchPh: "Themen suchen …", topicsLead: "Medizinisches Wissen für Ihren Alltag.",
+      tipH: "Tipp des Tages", tipPre: "Vorschau", tipAll: "Alle bisherigen Tipps", tipLock: "Freigeschaltet am", tipsH: "30 Tage, 30 Tipps", tipsLead: "Für jeden Fastentag ein Gesundheitstipp. Jeden Tag wird ein neuer Tipp freigeschaltet. Die Zählung folgt dem voraussichtlichen Beginn am 8. Februar 2027.", tipDay: "Tag",
+      supH: "Weiterentwicklung unterstützen", supText: "Medinura ist kostenlos. Wenn Ihnen die App hilft, können Sie freiwillig zur Weiterentwicklung beitragen. Es gibt keine Gegenleistung und keine Pflicht.", supBtn: "Mit PayPal unterstützen", supSoon: "PayPal-Link folgt", supOther: "Anderer Betrag", supOtherNote: "Bei „Anderer Betrag“ geben Sie die Summe direkt bei PayPal ein.", supNote: "Die Zahlung läuft über PayPal. Sie ist freiwillig und keine steuerlich absetzbare Spende.",
+      timesH: "Iftar und Suhur", timesLead: "Zeiten für Ihre Stadt.", city: "Stadt", date: "Datum", suhurEnd: "Suhur endet", iftar: "Iftar", duration: "Fastendauer", hours: "Std.", minWord: "Min.", allTimes: "Alle Fastenzeiten ansehen",
+      tableH: "Ramadan 2027 Tag für Tag", day: "Tag", dateCol: "Datum", suhurCol: "Suhur bis", iftarCol: "Iftar",
+      timesNote: "Richtwerte nach der Muslim World League (Fajr 18°), Abweichung von einigen Minuten möglich. Maßgeblich sind die Zeiten Ihrer Gemeinde. Der genaue Ramadan-Beginn hängt von der Mondsichtung ab.",
+      quizH: "Wissens-Quiz", quizLead: "Alle bisherigen Fragen mit Erklärung. Jeden Tag kommt eine neue dazu.", quizDayH: "Quiz des Tages", quizDayF: "Tag {d} von 30", quizAll: "Alle Fragen", stH: "Ihr Quiz-Ergebnis", stRight: "richtig", stWrong: "falsch", stOpen: "offen", stSoFar: "Bisher", stFinal: "Ihr Ergebnis nach 30 Tagen", qOf: "Frage {a} von {b}", next: "Weiter", finish: "Ergebnis anzeigen",
+      result: "Sie haben {s} von {n} richtig.", again: "Nochmal", right: "Richtig.", wrong: "Nicht ganz.",
+      praxisH: "Fragen für den Arzttermin", praxisSub: "Setzen Sie Haken bei dem, was Sie fragen möchten, und zeigen Sie die Liste in der Praxis.", copy: "Liste kopieren", copied: "Kopiert", copyFail: "Bitte den Text unten markieren und kopieren.", glossH: "Begriffe verständlich",
+      legI: "Impressum", pwaH: "App installieren", pwaLead: "MEDINURA auf dem Startbildschirm: im Vollbild, ohne Browserleiste und auch ohne Internet.", pwaBtn: "App installieren", pwaHow: "Anleitung anzeigen", pwaAnd: "Android (Chrome)", pwaAnd1: "Menü ⋮ oben rechts öffnen.", pwaAnd2: "„App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.", pwaAnd3: "Mit „Installieren“ bestätigen. Das Symbol erscheint auf dem Startbildschirm.", pwaIos: "iPhone (Safari)", pwaIos1: "Die Seite in Safari öffnen (nicht in einer anderen App).", pwaIos2: "Auf „Teilen“ tippen (Quadrat mit Pfeil nach oben).", pwaIos3: "Nach unten scrollen und „Zum Home-Bildschirm“ wählen, dann „Hinzufügen“.", pwaDone: "Installiert. Sie finden MEDINURA auf Ihrem Startbildschirm.", legD: "Datenschutz", foot1: "Allgemeine Gesundheitsinformation. Sie ersetzt keine ärztliche Beratung, Diagnose oder Behandlung.", foot2: "Religiöse Regeln zum Fasten kann Ihr Imam beantworten.",
+      night27: "27. Nacht", eid: "Eid al-Fitr", eidNote: "voraussichtlich, je nach Mondsichtung",
+      locale: "de-DE", cityGroups: ["Deutschland", "Österreich und Schweiz", "Arabische Länder", "Ruhrgebiet"], daysTo: ["Tag bis Ramadan", "Tage bis Ramadan"],
+      dateNote: "Beginn voraussichtlich um den 8. Februar 2027, je nach Mondsichtung."
+    },
+    ar: {
+      dir: "rtl", draft: "مسودة · بانتظار المراجعة الطبية", title: "ميدينورا", sub: "إصدار رمضان 2027 · الطب بأسلوب مبسّط.", edition: "إصدار رمضان 2027", sub2: "بصحة جيدة طوال رمضان", dateShort: "المتوقع في 8 فبراير 2027", tipRead: "اقرأ الآن", searchPh: "ابحث في المواضيع الصحية …", noRes: "لا توجد نتائج.", started: "بدأ شهر رمضان",
+      nav: { start: "الرئيسية", themen: "المواضيع", zeiten: "الأوقات", quiz: "اختبار", praxis: "العيادة" },
+      emTitle: "حالة طارئة؟ اتصل بـ 112", emText: "ألم شديد في الصدر أو ضيق تنفس أو فقدان وعي: اتصل فورًا بالرقم 112.", emBtn: "علامات الجلطة القلبية",
+      todayH: "اليوم", todayIn: "في", todayMore: "عرض كل الأوقات",
+      drinkH: "خطة شرب الماء للمساء", drinkSub: "وزّعها بين الإفطار والسحور. الكوب الواحد = 250 مل.", reset: "إعادة الضبط", drinkTitle: "خطة الشرب الخاصة بي", goalL: "هدف الشرب", weekH: "آخر 7 أيام", drinkSub2: "بين الإفطار والسحور", drinkOf: "من {n} مل", drinkLeft: "المتبقي {n} مل للوصول إلى هدف الشرب.", drinkDone: "تم بلوغ هدف الشرب.",
+      drinkNote: "مع قصور القلب أو الكلى، أو إذا حدّد لك الطبيب كمية السوائل، فاتبع تعليمات طبيبك.", glass: "كوب",
+      waitH: "التطبيق الكامل", waitText: "النسخة الكاملة بمواضيع ولغات أكثر قادمة. سجّل لتكون من أوائل من يعلمون بإطلاقها.", waitBtn: "التسجيل في قائمة الانتظار", waitSoon: "التسجيل يبدأ قريبًا",
+      topicsH: "اكتشف صحتك", topicSearchPh: "ابحث عن موضوع …", topicsLead: "معرفة طبية لحياتك اليومية.",
+      tipH: "نصيحة اليوم", tipPre: "معاينة", tipAll: "كل النصائح السابقة", tipLock: "تُفتح في", tipsH: "30 يومًا، 30 نصيحة", tipsLead: "نصيحة صحية لكل يوم صيام. تُفتح نصيحة جديدة كل يوم. والعدّ يتبع البداية المتوقعة في 8 فبراير 2027.", tipDay: "اليوم",
+      supH: "ادعم تطوير التطبيق", supText: "ميدينورا مجاني. إذا أفادك التطبيق يمكنك المساهمة طوعًا في تطويره. لا مقابل ولا إلزام.", supBtn: "ادعم عبر PayPal", supSoon: "رابط PayPal قريبًا", supOther: "مبلغ آخر", supOtherNote: "عند اختيار «مبلغ آخر» تُدخل المبلغ مباشرة في PayPal.", supNote: "تتم العملية عبر PayPal. المساهمة طوعية وليست تبرعًا معفى من الضريبة.",
+      timesH: "الإفطار والسحور", timesLead: "الأوقات لمدينتك.", city: "المدينة", date: "التاريخ", suhurEnd: "ينتهي السحور", iftar: "الإفطار", duration: "مدة الصيام", hours: "ساعة", minWord: "دقيقة", allTimes: "عرض كل أوقات الصيام",
+      tableH: "رمضان 2027 يومًا بيوم", day: "اليوم", dateCol: "التاريخ", suhurCol: "السحور حتى", iftarCol: "الإفطار",
+      timesNote: "قيم تقريبية وفق رابطة العالم الإسلامي (الفجر 18°)، وقد تختلف ببضع دقائق. المعتمد هو توقيت مسجدك أو جهتك. ويتوقف موعد بدء رمضان الدقيق على رؤية الهلال.",
+      quizH: "اختبار المعلومات", quizLead: "كل الأسئلة حتى اليوم مع الشرح. يُضاف سؤال جديد كل يوم.", quizDayH: "اختبار اليوم", quizDayF: "اليوم {d} من 30", quizAll: "كل الأسئلة", stH: "نتيجتك في الاختبار", stRight: "صحيحة", stWrong: "خاطئة", stOpen: "بلا إجابة", stSoFar: "حتى الآن", stFinal: "نتيجتك بعد 30 يومًا", qOf: "السؤال {a} من {b}", next: "التالي", finish: "عرض النتيجة",
+      result: "أجبت صحيحًا عن {s} من {n}.", again: "إعادة", right: "صحيح.", wrong: "ليس تمامًا.",
+      praxisH: "أسئلة لموعد الطبيب", praxisSub: "ضع علامة على ما تريد سؤاله وأظهر القائمة في العيادة.", copy: "نسخ القائمة", copied: "تم النسخ", copyFail: "يرجى تحديد النص أدناه ونسخه.", glossH: "مصطلحات مبسّطة",
+      legI: "بيانات النشر (Impressum)", pwaH: "تثبيت التطبيق", pwaLead: "ميدينورا على الشاشة الرئيسية: بملء الشاشة ودون شريط المتصفح وحتى دون إنترنت.", pwaBtn: "تثبيت التطبيق", pwaHow: "عرض الشرح", pwaAnd: "أندرويد (Chrome)", pwaAnd1: "افتح القائمة ⋮ في أعلى الشاشة.", pwaAnd2: "اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».", pwaAnd3: "أكّد بالضغط على «تثبيت». سيظهر الرمز على الشاشة الرئيسية.", pwaIos: "آيفون (Safari)", pwaIos1: "افتح الصفحة في متصفح Safari (وليس داخل تطبيق آخر).", pwaIos2: "اضغط على «مشاركة» (مربع وسهم للأعلى).", pwaIos3: "مرّر للأسفل واختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة».", pwaDone: "تم التثبيت. ستجد ميدينورا على شاشتك الرئيسية.", legD: "الخصوصية", foot1: "معلومات صحية عامة. لا تغني عن استشارة الطبيب أو التشخيص أو العلاج.", foot2: "الأحكام الشرعية المتعلقة بالصيام يجيب عنها إمامك.",
+      night27: "ليلة 27", eid: "عيد الفطر", eidNote: "متوقع، حسب رؤية الهلال",
+      locale: "ar-u-nu-latn", cityGroups: ["ألمانيا", "النمسا وسويسرا", "الدول العربية", "منطقة الرور"], daysTo: ["يوم حتى رمضان", "يومًا حتى رمضان"],
+      dateNote: "بدايته المتوقعة نحو 8 فبراير 2027، بحسب رؤية الهلال."
+    }
+  };
+
+  var CITIES = [
+    { g: 0, de: "Berlin", ar: "برلين", lat: 52.52, lng: 13.405, tz: "Europe/Berlin" },
+    { g: 0, de: "Hamburg", ar: "هامبورغ", lat: 53.55, lng: 9.99, tz: "Europe/Berlin" },
+    { g: 0, de: "München", ar: "ميونخ", lat: 48.137, lng: 11.575, tz: "Europe/Berlin" },
+    { g: 0, de: "Köln", ar: "كولونيا", lat: 50.94, lng: 6.96, tz: "Europe/Berlin" },
+    { g: 0, de: "Frankfurt", ar: "فرانكفورت", lat: 50.11, lng: 8.68, tz: "Europe/Berlin" },
+    { g: 0, de: "Stuttgart", ar: "شتوتغارت", lat: 48.78, lng: 9.18, tz: "Europe/Berlin" },
+    { g: 0, de: "Düsseldorf", ar: "دوسلدورف", lat: 51.23, lng: 6.78, tz: "Europe/Berlin" },
+    { g: 1, de: "Wien", ar: "فيينا", lat: 48.21, lng: 16.37, tz: "Europe/Vienna" },
+    { g: 1, de: "Zürich", ar: "زيورخ", lat: 47.37, lng: 8.54, tz: "Europe/Zurich" },
+    { g: 2, de: "Riad", ar: "الرياض", lat: 24.71, lng: 46.68, tz: "Asia/Riyadh" },
+    { g: 2, de: "Dubai", ar: "دبي", lat: 25.2, lng: 55.27, tz: "Asia/Dubai" },
+    { g: 2, de: "Kairo", ar: "القاهرة", lat: 30.04, lng: 31.24, tz: "Africa/Cairo" },
+    { g: 2, de: "Amman", ar: "عمّان", lat: 31.95, lng: 35.93, tz: "Asia/Amman" },
+    { g: 2, de: "Beirut", ar: "بيروت", lat: 33.89, lng: 35.5, tz: "Asia/Beirut" },
+    { g: 2, de: "Damaskus", ar: "دمشق", lat: 33.51, lng: 36.29, tz: "Asia/Damascus" },
+    { g: 2, de: "Bagdad", ar: "بغداد", lat: 33.31, lng: 44.36, tz: "Asia/Baghdad" },
+    { g: 2, de: "Casablanca", ar: "الدار البيضاء", lat: 33.57, lng: -7.59, tz: "Africa/Casablanca" },
+    { g: 2, de: "Tunis", ar: "تونس", lat: 36.81, lng: 10.18, tz: "Africa/Tunis" },
+    { g: 3, de: "Bochum", ar: "بوخوم", lat: 51.4818, lng: 7.2162, tz: "Europe/Berlin" },
+    { g: 3, de: "Herne", ar: "هيرنه", lat: 51.5388, lng: 7.2257, tz: "Europe/Berlin" },
+    { g: 3, de: "Recklinghausen", ar: "ريكلنغهاوزن", lat: 51.6138, lng: 7.1979, tz: "Europe/Berlin" }
+  ];
+
+  var TOPIC_META = {
+    notfall: { c: "#C0392B", i: '<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/><path d="M7.5 12h2.4l1.4-2.6 1.8 5 1.4-2.4h2"/>', de: "Warnzeichen erkennen und handeln", ar: "تعرّف على العلامات وتصرّف" },
+    wirkung: { c: "#1F9D8F", i: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M7.5 14l3-3.2 2.5 2.4 3.5-4.2"/>', de: "Was beim Fasten im Körper passiert", ar: "ما يحدث في الجسم أثناء الصيام" },
+    diabetes: { c: "#3F7FDB", i: '<path d="M12 3.5s6 6.2 6 10.3a6 6 0 0 1-12 0C6 9.7 12 3.5 12 3.5z"/>', de: "Blutzucker und sicheres Fasten", ar: "سكر الدم وصيام آمن" },
+    herz: { c: "#D6456B", i: '<path d="M12 19.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.5c0 5.4-7.5 10-7.5 10z"/>', de: "Herz-Kreislauf-Gesundheit", ar: "صحة القلب والدورة الدموية" },
+    medikamente: { c: "#7F5BD0", i: '<rect x="2.8" y="8.8" width="18.4" height="6.4" rx="3.2" transform="rotate(-45 12 12)"/><path d="M9.2 9.2l5.6 5.6"/>', de: "Einnahme und Therapie", ar: "التناول والعلاج" },
+    essen: { c: "#4C9A52", i: '<path d="M6 3.5v5a2 2 0 0 0 4 0v-5M8 3.5v17.5"/><path d="M17 21V3.5c-2.6 1.4-3.4 4.4-3.4 7.5H17"/>', de: "Ausgewogene Ernährung", ar: "تغذية متوازنة" },
+    warnzeichen: { c: "#D98A1B", i: '<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>', de: "Wichtige körperliche Warnzeichen", ar: "علامات جسدية مهمة" },
+    gebet: { c: "#B08A2E", i: '<path d="M18.5 14.2A7.5 7.5 0 1 1 9.8 5.5a6 6 0 0 0 8.7 8.7z"/><path d="M17.5 3v5M15 5.5h5"/>', de: "Körperliches und seelisches Wohlbefinden", ar: "الراحة الجسدية والنفسية" }
+  };
+  function topicIcon(t) { var m = TOPIC_META[t.id]; return '<span class="tile" style="--tc:' + m.c + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + m.i + "</svg></span>"; }
+  function topicText(t) { return '<span class="tt"><b>' + t[S.lang].t + "</b><small>" + TOPIC_META[t.id][S.lang] + "</small></span>"; }
+  function topicBtn(t) { return '<button type="button" class="tlink' + (t.emergency ? " em" : "") + '" data-topic="' + t.id + '">' + topicIcon(t) + topicText(t) + "</button>"; }
+  var TOPICS = [
+    { id: "notfall", emergency: true,
+      de: { t: "Notfall: Herzinfarkt", l: [
+        "Warnzeichen: Druck, Enge oder Brennen in der Brust, länger als 5 Minuten, oft mit Ausstrahlung in Arm, Kiefer, Rücken oder Oberbauch.",
+        "Dazu häufig Atemnot, kalter Schweiß, Übelkeit. Bei Frauen, älteren Menschen und Diabetikern kann es untypisch sein: Müdigkeit, Übelkeit, Oberbauchschmerz.",
+        "Sofort 112 anrufen (in der Schweiz und Österreich auch 144). Nicht selbst fahren.",
+        "Hinsetzen mit erhöhtem Oberkörper, enge Kleidung öffnen, nicht allein bleiben, den Anweisungen der Leitstelle folgen.",
+        "Keine Reaktion und keine normale Atmung: 112 rufen und in der Brustmitte drücken (100 bis 120 Mal pro Minute)."] },
+      ar: { t: "طارئ: الجلطة القلبية", l: [
+        "العلامات: ضغط أو ضيق أو حرقة في الصدر لأكثر من 5 دقائق، وكثيرًا ما تمتد إلى الذراع أو الفك أو الظهر أو أعلى البطن.",
+        "ترافقها غالبًا صعوبة في التنفس وعرق بارد وغثيان. عند النساء وكبار السن ومرضى السكري قد تكون الأعراض غير نمطية: تعب وغثيان وألم في أعلى البطن.",
+        "اتصل فورًا بالرقم 112 (في سويسرا والنمسا أيضًا 144). لا تقد السيارة بنفسك.",
+        "اجلس مع رفع الجزء العلوي من الجسم، وافتح الملابس الضيقة، ولا تبقَ وحدك، واتبع تعليمات غرفة العمليات.",
+        "إذا لم يستجب الشخص ولا يتنفس بشكل طبيعي: اتصل بـ 112 واضغط في منتصف الصدر (100 إلى 120 ضغطة في الدقيقة)."] } },
+    { id: "wirkung",
+      de: { t: "Was das Fasten im Körper bewirkt", l: [
+        "Was passiert: Fehlt Nahrung, nutzt der Körper zuerst den in Leber und Muskeln gespeicherten Zucker, der auch das Gehirn versorgt. Danach greift er auf Fettpolster und zum Teil auf Eiweißreserven zurück, und die Leber bildet aus Fett Ketone als zusätzlichen Brennstoff.",
+        "Um Energie zu sparen, fährt der Körper herunter: Herzschlag und Kreislauf werden langsamer, der Blutdruck kann sinken, manche sind müde oder frieren.",
+        "Stoffwechsel: Die Zellen werden insulinempfindlicher, was bei Typ-2-Diabetes günstig sein kann. Blutdruck, Cholesterin und Entzündungswerte können sinken.",
+        "Zellreinigung (Autophagie): Ohne ständige Nahrungszufuhr laufen die Reinigungs- und Recyclingprozesse der Zellen verstärkt ab.",
+        "Verdauung: Magen, Leber und Bauchspeicheldrüse bekommen eine Pause, und die Darmflora kann sich günstig verändern.",
+        "Weitere Hinweise gibt es auf Effekte bei chronischen Schmerzen und im Gehirn. Diese sind bisher weniger gut belegt.",
+        "Wichtig: Nicht jeder profitiert. Bei Diabetes, Herz- oder Nierenerkrankungen, Schwangerschaft und bestimmten Medikamenten kann Fasten schaden. Besprechen Sie es vorher mit Ihrem Arzt."] },
+      ar: { t: "ماذا يفعل الصيام في الجسم", l: [
+        "ماذا يحدث: عند غياب الطعام يستخدم الجسم أولًا السكر المخزَّن في الكبد والعضلات، وهو يغذّي الدماغ أيضًا. ثم يلجأ إلى مخزون الدهون وجزئيًا إلى احتياطي البروتين، ويصنع الكبد من الدهون أجسامًا كيتونية كوقود إضافي.",
+        "ولتوفير الطاقة يخفّض الجسم نشاطه: يبطؤ القلب والدورة الدموية، وقد ينخفض ضغط الدم، ويشعر بعض الناس بالتعب أو البرد.",
+        "الأيض: تصبح الخلايا أكثر حساسية للإنسولين، وهذا قد يفيد في السكري من النوع الثاني. وقد تنخفض قيم ضغط الدم والكوليسترول والالتهاب.",
+        "تنظيف الخلايا (الالتهام الذاتي): عند غياب الطعام المستمر تنشط عمليات التنظيف وإعادة التدوير داخل الخلايا.",
+        "الهضم: تنال المعدة والكبد والبنكرياس راحة، وقد تتغيّر بكتيريا الأمعاء إلى الأفضل.",
+        "وتوجد إشارات إلى تأثيرات في الآلام المزمنة وفي الدماغ، لكنها أقل ثبوتًا حتى الآن.",
+        "مهم: ليس الجميع يستفيد. مع السكري وأمراض القلب أو الكلى والحمل وبعض الأدوية قد يضر الصيام. ناقش الأمر مع طبيبك مسبقًا."] } },
+    { id: "diabetes",
+      de: { t: "Fasten bei Diabetes", l: [
+        "Sprechen Sie vor Ramadan mit Ihrem Arzt, ob Fasten für Sie sicher ist. Bei Insulin oder Tabletten muss die Therapie oft angepasst werden.",
+        "Oft nicht empfohlen oder nur nach ärztlicher Absprache: Typ-1-Diabetes, häufige Unterzuckerungen, schlecht eingestellter Zucker, Schwangerschaft mit Diabetes, schwere Nierenerkrankung.",
+        "Blutzucker messen per Fingerstich bricht das Fasten nach Auffassung der meisten Gelehrten nicht. Bei Zweifeln fragen Sie Ihren Imam.",
+        "Fasten abbrechen bei Blutzucker unter 70 mg/dl (3,9 mmol/l) oder über 300 mg/dl (16,7 mmol/l) oder bei Beschwerden. Das sind Richtwerte, legen Sie sie mit Ihrem Arzt fest.",
+        "Beim Fastenbrechen: Wasser, dann 1 bis 3 Datteln, dann eine Mahlzeit mit Gemüse und Eiweiß. Frittiertes und Süßes sparsam."] },
+      ar: { t: "الصيام مع مرض السكري", l: [
+        "تحدّث مع طبيبك قبل رمضان لتعرف هل الصيام آمن لك. مع الإنسولين أو الأقراص يلزم غالبًا تعديل العلاج.",
+        "في هذه الحالات لا يُنصح بالصيام عادةً إلا بعد استشارة الطبيب: السكري من النوع الأول، هبوط السكر المتكرر، السكر غير المنضبط، الحمل مع السكري، أمراض الكلى الشديدة.",
+        "قياس السكر بوخز الإصبع لا يُفطر عند أكثر العلماء. وإن ساورك شك فاسأل إمامك.",
+        "أفطر عند انخفاض السكر عن 70 مغ/دل (3.9 ممول/ل) أو ارتفاعه فوق 300 مغ/دل (16.7 ممول/ل)، أو عند ظهور أعراض. هذه قيم إرشادية تُحدَّد مع طبيبك.",
+        "عند الإفطار: ماء ثم تمرة إلى ثلاث تمرات، ثم وجبة فيها خضار وبروتين. قلّل المقليات والحلويات."] } },
+    { id: "herz",
+      de: { t: "Bluthochdruck und Herz", l: [
+        "Setzen Sie Medikamente nicht eigenmächtig ab. Die Einnahmezeiten lassen sich oft nach Rücksprache auf Suhur und Iftar legen.",
+        "Weniger Salz: Salziges, Oliven und Wurstwaren machen Durst.",
+        "Blutdruck weiter messen. Bei Schwindel, Herzrasen oder Brustschmerzen sofort das Fasten abbrechen und Hilfe holen.",
+        "Entwässernde Tabletten können zu Austrocknung führen. Besprechen Sie diese vor Ramadan mit Ihrem Arzt."] },
+      ar: { t: "ارتفاع الضغط والقلب", l: [
+        "لا توقف الأدوية من تلقاء نفسك. يمكن غالبًا نقل مواعيدها إلى السحور والإفطار بعد استشارة الطبيب.",
+        "قلّل الملح: المخللات والزيتون واللحوم المصنّعة تزيد العطش.",
+        "واصل قياس الضغط. إذا شعرت بدوار أو خفقان أو ألم في الصدر فأفطر فورًا واطلب المساعدة.",
+        "أدوية إدرار البول قد تسبب الجفاف، ناقشها مع طبيبك قبل رمضان."] } },
+    { id: "medikamente",
+      de: { t: "Medikamente im Ramadan", l: [
+        "Fragen Sie Ihren Arzt oder Apotheker, welches Medikament wann genommen wird. Die meisten lassen sich auf Iftar und Suhur verteilen.",
+        "Retardtabletten nie teilen oder zerkleinern.",
+        "Blutverdünner, Blutdruck-, Epilepsie- und Schilddrüsenmittel nie ohne Rücksprache absetzen.",
+        "Schreiben Sie Ihren Medikamentenplan vor Ramadan auf und besprechen Sie ihn mit dem Arzt.",
+        "Kranke dürfen das Fasten aussetzen und später nachholen oder ersetzen. Bei Unsicherheit fragen Sie Ihren Imam."] },
+      ar: { t: "الأدوية في رمضان", l: [
+        "اسأل طبيبك أو الصيدلي أي دواء يؤخذ ومتى. تُوزَّع معظم الأدوية بين الإفطار والسحور.",
+        "الأقراص ممتدة المفعول لا تُكسر ولا تُسحق.",
+        "لا توقف مميعات الدم أو أدوية الضغط أو الصرع أو الغدة الدرقية دون استشارة.",
+        "اكتب جدول أدويتك قبل رمضان وناقشه مع طبيبك.",
+        "المريض يُرخَّص له بترك الصيام وقضائه لاحقًا أو الفدية. وإن شككت فاسأل إمامك."] } },
+    { id: "essen",
+      de: { t: "Essen und Trinken", l: [
+        "Iftar mit Wasser und 1 bis 3 Datteln beginnen, kurz pausieren, dann die Hauptmahlzeit.",
+        "Suhur nicht auslassen: Vollkorn, Eiweiß (Ei, Joghurt, Hülsenfrüchte) und Obst halten länger satt.",
+        "Trinken Sie zwischen Iftar und Suhur etwa 1,5 bis 2 Liter. Bei Herz- oder Nierenschwäche gilt die Vorgabe Ihres Arztes.",
+        "Weniger Frittiertes, Zuckergetränke und Salz, Koffein in Maßen.",
+        "Ein leichter Spaziergang nach dem Iftar tut gut."] },
+      ar: { t: "الأكل والشرب", l: [
+        "ابدأ الإفطار بالماء وبتمرة إلى ثلاث تمرات، ثم استرح قليلًا، ثم الوجبة الرئيسية.",
+        "لا تترك السحور: الحبوب الكاملة والبروتين (بيض، لبن، بقوليات) والفاكهة تدوم شبعتها أطول.",
+        "اشرب نحو 1.5 إلى 2 لتر بين الإفطار والسحور. مع قصور القلب أو الكلى اتبع تعليمات طبيبك.",
+        "قلّل المقليات والمشروبات المحلّاة والملح، وخفّف الكافيين.",
+        "امشِ مشيًا خفيفًا بعد الإفطار."] } },
+    { id: "warnzeichen",
+      de: { t: "Fasten abbrechen", l: [
+        "Starker Schwindel, Ohnmacht, Verwirrtheit, Zittern oder kalter Schweiß (kann Unterzuckerung sein).",
+        "Herzrasen, Brustschmerzen, Atemnot.",
+        "Sehr dunkler oder kaum Urin mit starker körperlicher Schwäche (Austrocknung).",
+        "Erbrechen oder anhaltender Durchfall.",
+        "Die Gesundheit hat Vorrang: Bei Gefahr darf das Fasten abgebrochen werden. Bessert es sich nicht, rufen Sie 112."] },
+      ar: { t: "علامات الخطر: متى تفطر", l: [
+        "دوار شديد، إغماء، ارتباك، رجفة أو عرق بارد (قد يدل على هبوط السكر).",
+        "خفقان، ألم في الصدر، ضيق في التنفس.",
+        "بول داكن جدًا أو قليل جدًا مع ضعف جسدي شديد (جفاف).",
+        "قيء أو إسهال مستمر.",
+        "الصحة مقدَّمة: يجوز الإفطار عند خطر على الصحة. وإذا لم تتحسن الحالة فاتصل بـ 112."] } },
+    { id: "gebet",
+      de: { t: "Gebet und Gesundheit", l: [
+        "Stehen Sie aus der Niederwerfung und dem Sitzen langsam auf, besonders nach Iftar und Tarawih, um Schwindel zu vermeiden.",
+        "Bei Knie-, Hüft- oder Rückenbeschwerden ist das Gebet im Sitzen auf einem Stuhl oder mit einem Polster unter dem Knie möglich. Das ist eine bekannte Erleichterung im islamischen Recht.",
+        "Bei langen Gebeten und Tarawih: zwischendurch die Beine bewegen, bei Bedarf abstützen und nach dem Iftar genug trinken.",
+        "Die Gebetsbewegungen sind eine sanfte Gelenkübung, solange sie schmerzfrei gehen. Bei wiederkehrenden Schmerzen lassen Sie sich ärztlich untersuchen."] },
+      ar: { t: "الصلاة والصحة", l: [
+        "انهض ببطء من السجود والجلوس، خاصة بعد الإفطار والتراويح، لتجنب الدوار.",
+        "مع آلام الركبة أو الورك أو الظهر يجوز الصلاة جالسًا على كرسي أو بوسادة تحت الركبة، وهذا من التيسير المعروف في الفقه.",
+        "في الصلوات الطويلة والتراويح: حرّك ساقيك بين الركعات، واستند عند الحاجة، واشرب كفايتك بعد الإفطار.",
+        "حركات الصلاة تمرين لطيف للمفاصل ما دامت دون ألم. وإذا تكرر الألم فراجع طبيبك."] } }
+  ];
+
+  var QUIZ = [
+    { c: 1,
+      de: { q: "Was sollten Sie vor dem ersten Fastentag tun, wenn Sie regelmäßig Medikamente einnehmen?", o: ["Die Medikamente einfach weglassen", "Den Einnahmeplan mit Ihrer Hausarztpraxis besprechen", "Abends die doppelte Dosis einnehmen", "Erst nach einer Woche nachfragen"], e: "Besprechen Sie Ihren Einnahmeplan vor Beginn des Ramadans und lassen Sie ihn bei Bedarf anpassen. Ändern Sie Ihre Medikation nicht eigenständig." },
+      ar: { q: "ماذا ينبغي أن تفعل قبل أول يوم من الصيام إذا كنت تتناول أدوية بانتظام؟", o: ["التوقف عن تناول الأدوية ببساطة", "مناقشة جدول تناول الأدوية مع طبيب الأسرة", "مضاعفة الجرعة في المساء", "الانتظار أسبوعًا قبل الاستفسار"], e: "ناقش مواعيد تناول أدويتك مع طبيبك قبل بدء شهر رمضان لتعديلها عند الحاجة. لا تغيّر علاجك من تلقاء نفسك." } },
+    { c: 1,
+      de: { q: "Womit beginnt man das Fastenbrechen am besten?", o: ["Mit frittierten Speisen", "Mit Wasser und einer bis drei Datteln", "Mit einem großen Glas eines zuckerhaltigen Getränks", "Mit einer sehr scharfen Suppe"], e: "Wasser gleicht den Flüssigkeitsmangel aus, Datteln liefern schnell Energie. Nach einer kurzen Pause kann die Hauptmahlzeit folgen." },
+      ar: { q: "بماذا يُفضّل أن تبدأ وجبة الإفطار؟", o: ["الأطعمة المقلية", "الماء وتمرة واحدة إلى ثلاث تمرات", "كوب كبير من مشروب غني بالسكر", "حساء شديد التوابل"], e: "يساعد الماء على تعويض السوائل، ويمنح التمر الجسم طاقة سريعة. ويمكن تناول الوجبة الرئيسية بعد استراحة قصيرة." } },
+    { c: 2,
+      de: { q: "Darf man Retardtabletten teilen oder zerkleinern?", o: ["Ja, wenn die Tablette zu groß ist", "Ja, während des Ramadans immer", "Nein, nicht ohne Rücksprache mit einem Arzt oder Apotheker", "Man darf sie nur halbieren"], e: "Retardtabletten setzen den Wirkstoff über einen längeren Zeitraum frei. Durch das Teilen oder Zerkleinern kann zu viel Wirkstoff auf einmal freigesetzt werden." },
+      ar: { q: "هل يجوز تقسيم الأقراص ممتدة المفعول أو سحقها؟", o: ["نعم، إذا كان حجم القرص كبيرًا", "نعم، دائمًا خلال شهر رمضان", "لا، إلا بعد استشارة الطبيب أو الصيدلي", "يجوز تقسيمها إلى نصفين فقط"], e: "تطلق الأقراص ممتدة المفعول المادة الفعالة تدريجيًا، وقد يؤدي تقسيمها أو سحقها إلى تحرر كمية كبيرة من المادة الفعالة دفعة واحدة." } },
+    { c: 1,
+      de: { q: "Sie verspüren seit zehn Minuten einen starken Druck in der Brust und haben kalten Schweiß. Was sollten Sie tun?", o: ["Sich hinlegen und abwarten", "Sofort den Notruf 112 wählen", "Das Fasten abbrechen und Tee trinken", "Nach dem Iftar zum Arzt gehen"], e: "Bei Verdacht auf einen Herzinfarkt zählt jede Minute. Rufen Sie sofort den Notruf 112 und fahren Sie nicht selbst ins Krankenhaus." },
+      ar: { q: "تشعر منذ عشر دقائق بضغط شديد في الصدر مصحوب بتعرق بارد. ماذا ينبغي أن تفعل؟", o: ["الاستلقاء والانتظار", "الاتصال فورًا بالطوارئ على الرقم 112", "الإفطار وشرب الشاي", "الذهاب إلى الطبيب بعد الإفطار"], e: "عند الاشتباه بحدوث جلطة قلبية، تكون كل دقيقة مهمة. اتصل فورًا بالطوارئ على الرقم 112 ولا تقد السيارة بنفسك إلى المستشفى." } },
+    { c: 1,
+      de: { q: "Welche Beschwerden sind ein Warnzeichen dafür, dass Sie das Fasten abbrechen sollten?", o: ["Leichter Hunger am Nachmittag", "Zittern, Schwindel und kalter Schweiß", "Ein trockener Mund kurz vor dem Iftar", "Müdigkeit nach dem Suhur"], e: "Zittern, Schwindel und kalter Schweiß können auf eine Unterzuckerung oder Kreislaufprobleme hinweisen. Ihre Gesundheit hat Vorrang." },
+      ar: { q: "ما الأعراض التي تستدعي قطع الصيام؟", o: ["شعور خفيف بالجوع بعد الظهر", "ارتجاف ودوار وتعرق بارد", "جفاف الفم قبل الإفطار بقليل", "الشعور بالتعب بعد السحور"], e: "قد تشير هذه الأعراض إلى انخفاض سكر الدم أو اضطراب في الدورة الدموية. فصحتك لها الأولوية." } },
+    { c: 0,
+      de: { q: "Welche Möglichkeit gibt es, wenn Knieschmerzen das Gebet erschweren?", o: ["Im Sitzen auf einem Stuhl beten oder ein Polster als Unterstützung nutzen", "Das Gebet ausfallen lassen", "Trotz der Schmerzen wie gewohnt beten", "Nur zu Beginn des Gebets knien"], e: "Das islamische Recht sieht bei gesundheitlichen Beschwerden Erleichterungen vor. Lassen Sie anhaltende Knieschmerzen ärztlich abklären." },
+      ar: { q: "ما الذي يمكن فعله إذا جعلت آلام الركبة أداء الصلاة صعبًا؟", o: ["الصلاة جلوسًا على كرسي أو الاستعانة بوسادة", "ترك الصلاة", "مواصلة الصلاة كالمعتاد رغم الألم", "الجلوس على الركبتين في بداية الصلاة فقط"], e: "تتيح الشريعة الإسلامية التيسير في أداء الصلاة عند وجود مشقة صحية. وإذا استمرت آلام الركبة، فاستشر طبيبك." } },
+    { c: 3,
+      de: { q: "Wie viel Flüssigkeit sollten gesunde Erwachsene zwischen Iftar und Suhur ungefähr trinken?", o: ["Etwa einen halben Liter", "Mehr als fünf Liter", "Ausschließlich eine Tasse Tee", "Etwa 1,5 bis 2 Liter"], e: "Verteilen Sie die Trinkmenge auf die Zeit zwischen Iftar und Suhur. Der individuelle Bedarf kann abweichen. Bei Herz- oder Nierenschwäche gelten die ärztlichen Empfehlungen." },
+      ar: { q: "ما كمية السوائل التي يُنصح البالغون الأصحاء بشربها بين الإفطار والسحور؟", o: ["نحو نصف لتر", "أكثر من خمسة لترات", "كوب واحد من الشاي فقط", "نحو 1.5 إلى 2 لتر"], e: "وزّع شرب السوائل على الفترة بين الإفطار والسحور. وقد تختلف الكمية اللازمة من شخص لآخر. وفي حال قصور القلب أو الكلى، التزم بتوصيات طبيبك." } },
+    { c: 2,
+      de: { q: "Sie sind unsicher, wie Sie Ihre Blutdruckmedikamente während des Ramadans einnehmen sollen. Was tun Sie?", o: ["Die Medikamente eigenständig absetzen", "Zum Suhur die doppelte Dosis einnehmen", "Die Einnahmezeiten vorab mit einem Arzt oder Apotheker besprechen", "Die Medikamente nur am Wochenende einnehmen"], e: "Je nach Medikament können die Einnahmezeiten angepasst werden. Setzen Sie Medikamente nicht eigenmächtig ab und verdoppeln Sie keine Dosis." },
+      ar: { q: "لست متأكدًا من كيفية تناول أدوية ضغط الدم خلال شهر رمضان. ماذا تفعل؟", o: ["إيقاف الأدوية من تلقاء نفسك", "مضاعفة الجرعة عند السحور", "مناقشة مواعيد تناول الأدوية مسبقًا مع الطبيب أو الصيدلي", "تناول الأدوية في عطلة نهاية الأسبوع فقط"], e: "يمكن تعديل مواعيد تناول بعض الأدوية بحسب نوعها. لا توقف الأدوية أو تضاعف جرعاتها من تلقاء نفسك." } },
+    { c: 0,
+      de: { q: "Bei welchen Blutzuckerwerten sollten Menschen mit Diabetes das Fasten abbrechen?", o: ["Unter 70 mg/dl oder über 300 mg/dl", "Unter 120 mg/dl", "Über 140 mg/dl", "Nur bei Übelkeit"], e: "Dies sind allgemeine Richtwerte. Besprechen Sie vor dem Fasten mit Ihrem Arzt, welche Grenzwerte für Sie persönlich gelten." },
+      ar: { q: "عند أي مستوى من سكر الدم ينبغي لمريض السكري أن يفطر؟", o: ["أقل من 70 أو أكثر من 300 ملغ/دل", "أقل من 120 ملغ/دل", "أكثر من 140 ملغ/دل", "عند الشعور بالغثيان فقط"], e: "هذه قيم إرشادية عامة. استشر طبيبك قبل الصيام لتحديد الحدود المناسبة لحالتك الصحية." } },
+    { c: 0,
+      de: { q: "Warum ist die Suhur-Mahlzeit wichtig?", o: ["Sie versorgt den Körper länger mit Energie", "Sie ersetzt das Trinken am Abend", "Sie verhindert jedes Durstgefühl", "Sie ist lediglich eine Gewohnheit"], e: "Ballaststoffreiche Lebensmittel und Eiweiß sorgen für ein längeres Sättigungsgefühl. Ausreichend Wasser hilft, den Flüssigkeitsbedarf zu decken." },
+      ar: { q: "لماذا تُعد وجبة السحور مهمة؟", o: ["لأنها تمد الجسم بالطاقة لفترة أطول", "لأنها تغني عن شرب السوائل في المساء", "لأنها تمنع الشعور بالعطش تمامًا", "لأنها مجرد عادة"], e: "تساعد الأطعمة الغنية بالألياف والبروتين على الشعور بالشبع لفترة أطول، ويساعد شرب كمية كافية من الماء على تلبية حاجة الجسم إلى السوائل." } },
+    { c: 3,
+      de: { q: "Welche Art von Speisen ist für Iftar und Suhur vorzuziehen?", o: ["Stark gesalzene Snacks", "Sehr süße Getränke", "Große Mengen auf einmal", "Gedünstete oder im Ofen gebackene statt frittierter Speisen"], e: "Beim Dünsten oder Backen wird meist weniger Fett benötigt als beim Frittieren. Solche Speisen sind oft leichter bekömmlich." },
+      ar: { q: "أي أنواع الطعام يُفضّل تناولها عند الإفطار والسحور؟", o: ["وجبات خفيفة شديدة الملوحة", "مشروبات غنية جدًا بالسكر", "كميات كبيرة من الطعام دفعة واحدة", "الأطعمة المطهوة بالبخار أو في الفرن بدلًا من المقلية"], e: "يحتاج الطهي بالبخار أو في الفرن عادةً إلى دهون أقل من القلي، وغالبًا ما تكون هذه الأطعمة أخف على المعدة." } },
+    { c: 2,
+      de: { q: "Was kann helfen, starken Durst während des Fastentages zu vermeiden?", o: ["Mehr Salz zum Suhur essen", "Ausschließlich Kaffee trinken", "Weniger Salz und salzige Speisen zu sich nehmen", "Die Suhur-Mahlzeit auslassen"], e: "Salzreiche Speisen können das Durstgefühl verstärken." },
+      ar: { q: "ما الذي قد يساعد على تقليل الشعور بالعطش الشديد أثناء الصيام؟", o: ["تناول المزيد من الملح عند السحور", "الاكتفاء بشرب القهوة", "التقليل من الملح والأطعمة المالحة", "ترك وجبة السحور"], e: "قد تزيد الأطعمة الغنية بالملح من الشعور بالعطش." } },
+    { c: 1,
+      de: { q: "Welche Getränke sollte man wegen ihres Koffeingehalts nur in Maßen konsumieren?", o: ["Wasser", "Kaffee in großen Mengen oder Energydrinks", "Verdünnten Fruchtsaft", "Ungesüßten Kräutertee"], e: "Koffein kann insbesondere in größeren Mengen die Harnausscheidung erhöhen. Wasser ist die beste Wahl, um den Durst zu stillen." },
+      ar: { q: "ما المشروبات التي ينبغي الاعتدال في تناولها بسبب محتواها من الكافيين؟", o: ["الماء", "القهوة بكميات كبيرة أو مشروبات الطاقة", "عصير الفواكه المخفف بالماء", "شاي الأعشاب غير المحلّى"], e: "قد يزيد الكافيين من إدرار البول، خاصة عند تناوله بكميات كبيرة. ويبقى الماء الخيار الأفضل لإرواء العطش." } },
+    { c: 0,
+      de: { q: "Was kann häufigen Kopfschmerzen im Ramadan vorbeugen?", o: ["Ausreichend trinken und den Koffeinkonsum schrittweise reduzieren", "Weniger schlafen", "Mehr Salz zu sich nehmen", "Die Suhur-Mahlzeit auslassen"], e: "Flüssigkeitsmangel und ein plötzlicher Koffeinentzug sind häufige Auslöser von Kopfschmerzen." },
+      ar: { q: "ما الذي قد يساعد على الوقاية من الصداع المتكرر في رمضان؟", o: ["شرب كمية كافية من السوائل وتقليل استهلاك الكافيين تدريجيًا", "النوم لساعات أقل", "تناول المزيد من الملح", "ترك وجبة السحور"], e: "يُعد نقص السوائل والتوقف المفاجئ عن تناول الكافيين من الأسباب الشائعة للصداع." } },
+    { c: 3,
+      de: { q: "Welche körperliche Aktivität eignet sich gut während des Ramadans?", o: ["Intensives Training kurz vor dem Iftar", "Vollständig auf Bewegung verzichten", "Sport in der Mittagshitze", "Ein entspannter Spaziergang, vorzugsweise nach dem Fastenbrechen"], e: "Leichte Bewegung nach dem Essen ist meist gut verträglich und kann den Kreislauf und die Verdauung unterstützen." },
+      ar: { q: "ما النشاط البدني المناسب خلال شهر رمضان؟", o: ["ممارسة تمارين شاقة قبل الإفطار بقليل", "الامتناع تمامًا عن الحركة", "ممارسة الرياضة في حر الظهيرة", "المشي بهدوء، ويُفضّل بعد الإفطار"], e: "غالبًا ما تكون الحركة الخفيفة بعد تناول الطعام مناسبة للجسم، وقد تساعد على تنشيط الدورة الدموية وتحسين الهضم." } },
+    { c: 2,
+      de: { q: "Wie viele Stunden Schlaf sind für Erwachsene pro Tag ungefähr empfehlenswert?", o: ["Drei bis vier Stunden", "Möglichst nur tagsüber schlafen", "Sieben bis neun Stunden, gegebenenfalls aufgeteilt", "Schlaf ist während des Ramadans unwichtig"], e: "Die Schlafdauer kann auf mehrere Schlafphasen verteilt werden, beispielsweise durch einen kurzen Mittagsschlaf." },
+      ar: { q: "كم ساعة من النوم يُنصح بها البالغون يوميًا؟", o: ["من ثلاث إلى أربع ساعات", "النوم نهارًا فقط قدر الإمكان", "من سبع إلى تسع ساعات، ويمكن توزيعها على فترات", "النوم غير مهم خلال شهر رمضان"], e: "يمكن توزيع ساعات النوم على أكثر من فترة، وذلك بإضافة قيلولة قصيرة مثلًا." } },
+    { c: 1,
+      de: { q: "Was sollten Sie bei einer Unterzuckerung während des Fastens tun?", o: ["Weiterfasten und abwarten", "Das Fasten abbrechen und schnell verfügbaren Zucker zu sich nehmen", "Viel Kaffee trinken", "Sport treiben"], e: "Brechen Sie das Fasten sofort ab. Wenn Sie wach sind und sicher schlucken können, nehmen Sie Traubenzucker oder Saft zu sich. Bei Bewusstlosigkeit: nichts zu essen oder zu trinken geben und 112 rufen." },
+      ar: { q: "ماذا ينبغي أن تفعل عند انخفاض سكر الدم أثناء الصيام؟", o: ["مواصلة الصيام والانتظار", "قطع الصيام وتناول سكر سريع الامتصاص", "شرب الكثير من القهوة", "ممارسة الرياضة"], e: "يجب قطع الصيام فورًا. إذا كنت واعيًا وقادرًا على البلع بأمان، فتناول أقراص الغلوكوز أو العصير. وفي حال فقدان الوعي، لا تعطِ المصاب أي طعام أو شراب واتصل بالطوارئ على الرقم 112." } },
+    { c: 0,
+      de: { q: "Was gehört zu einer guten Mundpflege während des Ramadans?", o: ["Regelmäßig die Zähne putzen, insbesondere nach dem Suhur und dem Iftar", "Auf das Zähneputzen verzichten, da es verboten sei", "Ausschließlich alkoholhaltige Mundspülung verwenden", "Die Mundpflege vollständig vernachlässigen"], e: "Mundtrockenheit kann das Risiko für Karies und unangenehmen Mundgeruch erhöhen." },
+      ar: { q: "ما الذي يُنصح به للعناية بصحة الفم خلال شهر رمضان؟", o: ["تنظيف الأسنان بانتظام، خاصة بعد السحور والإفطار", "الامتناع عن تنظيف الأسنان بحجة أنه ممنوع", "الاكتفاء بغسول فم يحتوي على الكحول", "إهمال العناية بالفم تمامًا"], e: "قد يزيد جفاف الفم من خطر تسوس الأسنان وظهور رائحة الفم الكريهة." } },
+    { c: 3,
+      de: { q: "Was kann gegen Verstopfung während des Ramadans helfen?", o: ["Ausschließlich Weißbrot essen", "Weniger trinken", "Viel Fett zu sich nehmen", "Ballaststoffreich essen und ausreichend trinken"], e: "Vollkornprodukte, Gemüse, Obst und ausreichend Wasser unterstützen die Verdauung." },
+      ar: { q: "ما الذي قد يساعد على تخفيف الإمساك خلال شهر رمضان؟", o: ["الاكتفاء بتناول الخبز الأبيض", "التقليل من شرب السوائل", "تناول الدهون بكثرة", "تناول الأطعمة الغنية بالألياف وشرب كمية كافية من السوائل"], e: "تساعد منتجات الحبوب الكاملة والخضروات والفواكه وشرب كمية كافية من الماء على تحسين الهضم." } },
+    { c: 2,
+      de: { q: "Was kann Sodbrennen lindern?", o: ["Sich unmittelbar nach dem Essen hinlegen", "Sehr fettreiche Speisen essen", "Kleinere Portionen essen und zwei bis drei Stunden vor dem Schlafengehen nichts mehr essen", "Abends viel Kaffee trinken"], e: "Große, späte und fettreiche Mahlzeiten können den Rückfluss von Magensäure in die Speiseröhre begünstigen." },
+      ar: { q: "ما الذي قد يساعد على تخفيف حرقة المعدة؟", o: ["الاستلقاء مباشرة بعد تناول الطعام", "تناول الأطعمة الغنية بالدهون", "تناول وجبات أصغر والامتناع عن الأكل لمدة ساعتين إلى ثلاث ساعات قبل النوم", "شرب الكثير من القهوة في المساء"], e: "قد تزيد الوجبات الكبيرة والمتأخرة والغنية بالدهون من ارتجاع حمض المعدة إلى المريء." } },
+    { c: 1,
+      de: { q: "Was kann Menschen mit Reizdarmsyndrom während des Ramadans helfen?", o: ["Sehr hastig essen", "Langsam essen, Mahlzeiten aufteilen und individuell unverträgliche, blähende Speisen meiden", "Ausschließlich Süßigkeiten essen", "Keine Flüssigkeit zu sich nehmen"], e: "Langsames Essen und kleinere Portionen können den Darm entlasten." },
+      ar: { q: "ما الذي قد يساعد المصابين بمتلازمة القولون العصبي خلال شهر رمضان؟", o: ["تناول الطعام بسرعة كبيرة", "تناول الطعام ببطء وتقسيم الوجبات وتجنب الأطعمة التي تسبب الانتفاخ أو لا يتحملها الجسم", "الاكتفاء بتناول الحلويات", "الامتناع عن شرب السوائل"], e: "قد يساعد تناول الطعام ببطء وبكميات معتدلة على تخفيف اضطرابات الجهاز الهضمي." } },
+    { c: 0,
+      de: { q: "Was gehört zu einer ausgewogenen Iftar-Mahlzeit?", o: ["Gemüse, eiweißreiche Lebensmittel und Vollkornprodukte", "Ausschließlich Reis und Brot", "Ausschließlich Fleisch", "Ausschließlich Süßspeisen"], e: "Eine abwechslungsreiche Mahlzeit aus Gemüse, eiweißreichen Lebensmitteln und Vollkornprodukten liefert wichtige Nährstoffe, Vitamine und Mineralstoffe." },
+      ar: { q: "ممّ تتكوّن وجبة إفطار متوازنة؟", o: ["الخضروات والأطعمة الغنية بالبروتين ومنتجات الحبوب الكاملة", "الأرز والخبز فقط", "اللحوم فقط", "الحلويات فقط"], e: "تمد الوجبة المتنوعة التي تحتوي على الخضروات ومصادر البروتين والحبوب الكاملة الجسم بالعناصر الغذائية المهمة، ومنها الفيتامينات والمعادن." } },
+    { c: 3,
+      de: { q: "Wie können Sie sich an heißen Tagen während des Ramadans schützen?", o: ["In der Mittagssonne arbeiten", "Dunkle, dicke Kleidung tragen", "Viel Salz essen", "Schatten aufsuchen, leichte Kleidung tragen und körperliche Anstrengung vermeiden"], e: "Brechen Sie bei Schwindel oder Anzeichen einer Überhitzung das Fasten ab und kühlen Sie den Körper. Bei Verwirrtheit oder Bewusstlosigkeit sofort den Notruf 112 wählen." },
+      ar: { q: "كيف تحمي نفسك من الحر خلال شهر رمضان؟", o: ["العمل تحت أشعة الشمس وقت الظهيرة", "ارتداء ملابس داكنة وسميكة", "تناول الكثير من الملح", "البقاء في الظل وارتداء ملابس خفيفة وتجنب المجهود البدني"], e: "إذا شعرت بالدوار أو ظهرت عليك علامات ارتفاع حرارة الجسم، فاقطع الصيام واعمل على تبريد جسمك. وفي حال اضطراب الوعي أو فقدانه، اتصل فورًا بالطوارئ على الرقم 112." } },
+    { c: 2,
+      de: { q: "Was sollten Sie tun, wenn Sie während des Fastens an einer Erkältung oder Grippe mit Fieber erkranken?", o: ["Weiterfasten und nichts trinken", "Grundsätzlich auf ärztlichen Rat verzichten", "Auf ausreichend Flüssigkeit achten und ärztlichen Rat einholen", "Ausschließlich Kaffee trinken"], e: "Fieber erhöht den Flüssigkeitsbedarf. Brechen Sie das Fasten ab, wenn Sie nicht ausreichend Flüssigkeit zu sich nehmen können oder Ihr Gesundheitszustand es erfordert." },
+      ar: { q: "ماذا ينبغي أن تفعل إذا أصبت بالزكام أو الإنفلونزا المصحوبة بالحمى أثناء الصيام؟", o: ["مواصلة الصيام دون شرب السوائل", "عدم طلب المشورة الطبية مطلقًا", "الحرص على شرب كمية كافية من السوائل واستشارة الطبيب", "الاكتفاء بشرب القهوة"], e: "تزيد الحمى من حاجة الجسم إلى السوائل. اقطع الصيام إذا لم تتمكن من شرب كمية كافية من السوائل أو إذا استدعت حالتك الصحية ذلك." } },
+    { c: 1,
+      de: { q: "Welche Gewohnheit hilft Ihnen, in den letzten zehn Nächten des Ramadans auf Ihre Gesundheit zu achten?", o: ["Jede Nacht vollständig durchwachen", "Ruhepausen und Schlaf einplanen", "Ausschließlich Kaffee trinken", "Sämtliche Mahlzeiten auslassen"], e: "Wer in diesen Nächten viel betet, sollte auch ausreichend Erholung einplanen, um Herz und Kreislauf nicht unnötig zu belasten." },
+      ar: { q: "ما العادة التي تساعدك على الحفاظ على صحتك في الليالي العشر الأخيرة من رمضان؟", o: ["السهر طوال الليل كل ليلة", "تخصيص وقت للراحة والنوم", "الاكتفاء بشرب القهوة", "ترك جميع الوجبات"], e: "من يحرص على الإكثار من الصلاة والعبادة في هذه الليالي ينبغي أن يخصص أيضًا وقتًا كافيًا للراحة، حتى لا يرهق القلب والدورة الدموية." } },
+    { c: 0,
+      de: { q: "Was fördert innere Ruhe und hilft, Stress abzubauen?", o: ["Ruhiges Atmen, kurze Pausen und Gebet", "Noch mehr Termine einplanen", "Viel Koffein zu sich nehmen", "Wenig schlafen"], e: "Regelmäßige Ruhepausen und bewusstes, ruhiges Atmen können Anspannung reduzieren." },
+      ar: { q: "ما الذي يساعد على الشعور بالطمأنينة وتخفيف التوتر؟", o: ["التنفس بهدوء وأخذ فترات راحة قصيرة والصلاة والدعاء", "الإكثار من المواعيد والالتزامات", "تناول الكثير من الكافيين", "النوم لساعات قليلة"], e: "تساعد فترات الراحة المنتظمة والتنفس الهادئ بوعي على تخفيف التوتر." } },
+    { c: 3,
+      de: { q: "Wie können Sie während des Ramadans ein gesundes Körpergewicht halten?", o: ["Große Portionen und viele Süßspeisen essen", "Nur eine einzige, sehr große Mahlzeit essen", "Abends überhaupt nichts essen", "Maßvolle Portionen essen und frittierte sowie zuckerreiche Speisen reduzieren"], e: "Mehrere kleinere Mahlzeiten können helfen, die Energiezufuhr über den Abend und die Nacht zu verteilen." },
+      ar: { q: "كيف تحافظ على وزن صحي خلال شهر رمضان؟", o: ["تناول كميات كبيرة من الطعام والإكثار من الحلويات", "الاكتفاء بوجبة واحدة كبيرة جدًا", "الامتناع تمامًا عن الأكل في المساء", "تناول كميات معتدلة من الطعام والتقليل من المقليات والأطعمة الغنية بالسكر"], e: "قد يساعد تناول عدة وجبات صغيرة على توزيع الطاقة التي يحصل عليها الجسم على الفترة الممتدة بين الإفطار والسحور." } },
+    { c: 2,
+      de: { q: "Was ist beim Fasten von Kindern und Jugendlichen besonders wichtig?", o: ["Fasten ist immer Pflicht", "Auf Flüssigkeit vollständig verzichten", "Die Gesundheit hat Vorrang: Fasten nicht erzwingen und bei Beschwerden abbrechen", "Sport bis zur Erschöpfung treiben"], e: "Kinder vor der Pubertät sind nicht zum Fasten verpflichtet. Achten Sie bei Kindern und Jugendlichen besonders auf Wachstum, ausreichende Flüssigkeitszufuhr und gesundheitliche Beschwerden." },
+      ar: { q: "ما الذي ينبغي مراعاته عند صيام الأطفال والمراهقين؟", o: ["الصيام واجب في جميع الأحوال", "الامتناع تمامًا عن شرب السوائل", "الصحة أولًا: عدم إجبارهم على الصيام وقطعه عند ظهور أعراض مرضية", "ممارسة الرياضة حتى الإنهاك"], e: "لا يجب الصيام على الأطفال قبل البلوغ. ويجب مراعاة نمو الأطفال والمراهقين، وحصولهم على كمية كافية من السوائل، والانتباه إلى أي أعراض مرضية." } },
+    { c: 1,
+      de: { q: "Was sollten Schwangere und Stillende vor dem Fasten beachten?", o: ["Ohne ärztliche Rücksprache fasten", "Sich vorab ärztlich beraten lassen", "Weniger trinken", "Ausschließlich Süßspeisen essen"], e: "Jede Schwangerschaft und Stillzeit ist individuell. Besprechen Sie mit Ihrer behandelnden Ärztin oder Ihrem Arzt, ob das Fasten für Sie und Ihr Kind vertretbar ist." },
+      ar: { q: "ما الذي ينبغي للحامل والمرضع مراعاته قبل الصيام؟", o: ["الصيام دون استشارة الطبيب", "الحصول على استشارة طبية مسبقًا", "التقليل من شرب السوائل", "الاكتفاء بتناول الحلويات"], e: "تختلف الظروف الصحية خلال الحمل والرضاعة من امرأة لأخرى. استشيري طبيبك للتأكد مما إذا كان الصيام مناسبًا لك ولطفلك." } },
+    { c: 0,
+      de: { q: "Wie gestalten Sie den Übergang in den Alltag nach dem Ramadan?", o: ["Essenszeiten und Schlafrhythmus schrittweise an den gewohnten Alltag anpassen", "Alle Gewohnheiten sofort ändern", "Sehr große Portionen essen", "Nicht mehr auf ausreichendes Trinken achten"], e: "Eine schrittweise Umstellung kann die Anpassung des Schlafrhythmus erleichtern und die Verdauung entlasten." },
+      ar: { q: "كيف تعود إلى روتين حياتك اليومي بعد رمضان؟", o: ["العودة تدريجيًا إلى مواعيد الأكل والنوم المعتادة", "تغيير جميع العادات دفعة واحدة", "تناول كميات كبيرة جدًا من الطعام", "عدم الاهتمام بشرب كمية كافية من الماء"], e: "تساعد العودة التدريجية إلى الروتين المعتاد على تنظيم النوم وتخفيف العبء على الجهاز الهضمي." } }
+  ];
+
+  var CHECKS = {
+    de: ["Ist Fasten mit meinen Erkrankungen für mich sicher?", "Welche Medikamente muss ich anders oder zu anderen Zeiten nehmen?", "Muss meine Diabetes-Therapie (Insulin, Tabletten) angepasst werden?", "Bei welchen Blutzucker- oder Blutdruckwerten soll ich das Fasten abbrechen?", "Wie oft und wann soll ich messen?", "Wie viel darf oder soll ich trinken (Herz, Nieren)?", "Welche Warnzeichen sind bei mir besonders wichtig?", "Wer ist in der Ramadan-Zeit bei Problemen erreichbar?", "Brauche ich vor oder nach Ramadan eine Kontrolle oder Laborwerte?"],
+    ar: ["هل الصيام آمن لي مع أمراضي؟", "أي أدوية يجب أن أتناولها بشكل مختلف أو في أوقات أخرى؟", "هل يجب تعديل علاج السكري (الإنسولين أو الأقراص)؟", "عند أي قيم للسكر أو الضغط يجب أن أفطر؟", "كم مرة ومتى يجب أن أقيس؟", "كم يجوز أو يجب أن أشرب (القلب، الكلى)؟", "ما علامات الخطر الأهم في حالتي؟", "من يمكن الوصول إليه عند المشكلات خلال رمضان؟", "هل أحتاج إلى فحص أو تحاليل قبل رمضان أو بعده؟"]
+  };
+
+  var GLOSS = {
+    de: [["Blutdruck", "Der Druck in den Gefäßen. Dauerhaft zu hoch belastet er Herz, Gehirn und Nieren."], ["Blutzucker", "Zuckerkonzentration im Blut. Bei Diabetes wird sie regelmäßig gemessen."], ["HbA1c", "Langzeitwert des Blutzuckers der letzten 2 bis 3 Monate."], ["Unterzuckerung (Hypoglykämie)", "Zu niedriger Blutzucker. Zeichen: Zittern, Schwitzen, Heißhunger, Verwirrtheit."], ["Dehydratation", "Flüssigkeitsmangel. Zeichen: Durst, dunkler Urin, Schwindel, Schwäche."], ["Retardtablette", "Tablette, die den Wirkstoff langsam abgibt. Nicht teilen oder zerkleinern."]],
+    ar: [["ضغط الدم", "الضغط داخل الأوعية الدموية. ارتفاعه المزمن يرهق القلب والدماغ والكلى."], ["سكر الدم", "تركيز السكر في الدم، ويُقاس بانتظام عند مرضى السكري."], ["السكر التراكمي (HbA1c)", "قيمة تعكس متوسط سكر الدم خلال آخر شهرين إلى ثلاثة."], ["هبوط السكر", "انخفاض السكر عن الحد الطبيعي. علاماته: رجفة وعرق وجوع شديد وارتباك."], ["الجفاف", "نقص السوائل في الجسم. علاماته: عطش وبول داكن ودوار وضعف."], ["القرص ممتد المفعول", "قرص يُطلق الدواء ببطء. لا يُكسر ولا يُسحق."]]
+  };
+
+  function para(t) { return String(t).split("\n").map(function (x) { return "<p>" + x + "</p>"; }).join(""); }
+  var TIPS = [
+    { de: ["Gesund in den Ramadan starten", "Wenn Sie chronisch krank sind oder regelmäßig Medikamente einnehmen, klären Sie möglichst vor dem Ramadan ärztlich, ob Fasten für Sie sicher ist. Falls noch nicht geschehen, holen Sie dies zeitnah nach. Vereinbaren Sie einen Plan für Medikamente und gegebenenfalls Kontrollmessungen."],
+      ar: ["بداية صحية في رمضان", "إذا كنت تعاني من مرض مزمن أو تتناول أدوية بانتظام، فاستشر طبيبك قبل الصيام للتأكد من أنه لا يشكّل خطرًا على صحتك. وإذا لم تستشر طبيبك بعد، فبادر إلى ذلك. واتفق معه على تنظيم مواعيد تناول الأدوية وإجراء القياسات الطبية اللازمة خلال شهر رمضان."] },
+    { de: ["Suhur nicht auslassen", "Eine ausgewogene Mahlzeit vor der Morgendämmerung hilft, länger satt zu bleiben. Kombinieren Sie Vollkornprodukte oder Haferflocken mit Eiern, Naturjoghurt, Obst oder Gemüse. Trinken Sie ausreichend Wasser."],
+      ar: ["لا تهمل وجبة السحور", "تساعد وجبة السحور المتوازنة على الشعور بالشبع لفترة أطول. احرص على تناول الخبز الأسمر أو الشوفان، إلى جانب مصادر البروتين كالبيض واللبن، والفواكه والخضروات، ولا تنسَ شرب كمية كافية من الماء."] },
+    { de: ["Fastenbrechen mit Datteln und Wasser", "Beginnen Sie Ihr Iftar mit einem Glas Wasser und ein bis drei Datteln. Essen Sie anschließend langsam und in Ruhe. Bei Diabetes berücksichtigen Sie die Datteln in Ihrem individuellen Ernährungsplan."],
+      ar: ["ابدأ إفطارك بالتمر والماء", "ابدأ إفطارك بكوب من الماء وتمرة إلى ثلاث تمرات، ثم تناول وجبتك ببطء وهدوء. وإذا كنت مصابًا بالسكري، فاحسب التمر ضمن خطتك الغذائية الخاصة."] },
+    { de: ["Ausreichend trinken", "Verteilen Sie Ihre Trinkmenge regelmäßig zwischen Iftar und Suhur, statt große Mengen auf einmal zu trinken. Wasser ist die beste Wahl. Halten Sie sich bei ärztlich verordneter Flüssigkeitsbeschränkung an die vereinbarte Trinkmenge."],
+      ar: ["احرص على شرب الماء", "وزّع كمية السوائل التي تشربها بين الإفطار والسحور بدلًا من شرب كميات كبيرة دفعة واحدة. الماء هو الخيار الأفضل. وإذا أوصاك الطبيب بتقييد السوائل، فالتزم بالكمية المحددة لك."] },
+    { de: ["Weniger Salz, weniger Durst", "Stark gesalzene Lebensmittel, eingelegte Oliven, Wurstwaren und Chips können den Durst verstärken. Würzen Sie Ihre Mahlzeiten lieber mit Kräutern, Zitrone oder Knoblauch."],
+      ar: ["قلّل الملح لتخفيف العطش", "قد تزيد الأطعمة شديدة الملوحة والزيتون المخلل واللحوم المصنّعة ورقائق البطاطس من الشعور بالعطش. استخدم الأعشاب أو الليمون أو الثوم لإضفاء النكهة على وجباتك."] },
+    { de: ["Frittierte Speisen in Maßen", "Sehr fettreiche und frittierte Speisen können Völlegefühl und Sodbrennen begünstigen. Bevorzugen Sie gegrillte, gebackene oder gedämpfte Gerichte und achten Sie auf angemessene Portionsgrößen."],
+      ar: ["تناول المقليات باعتدال", "قد تسبب المقليات والأطعمة الغنية بالدهون الشعور بالامتلاء وحرقة المعدة. فضّل الأطعمة المشوية أو المخبوزة أو المطهوة على البخار، واحرص على تناول كميات معتدلة."] },
+    { de: ["Süßigkeiten bewusst genießen", "Genießen Sie Süßspeisen in kleinen Portionen, möglichst nach einer ausgewogenen Mahlzeit. Größere Mengen Zucker können den Blutzucker rasch ansteigen lassen. Obst ist eine gute Alternative."],
+      ar: ["استمتع بالحلويات باعتدال", "تناول الحلويات بكميات صغيرة، ويفضّل بعد وجبة متوازنة. فقد يؤدي تناول كميات كبيرة من السكر إلى ارتفاع سريع في مستوى سكر الدم. وتُعد الفواكه بديلًا جيدًا."] },
+    { de: ["Kopfschmerzen vorbeugen", "Flüssigkeitsmangel, Schlafmangel und Koffeinentzug können Kopfschmerzen auslösen. Trinken Sie zwischen Iftar und Suhur ausreichend und reduzieren Sie Koffein schrittweise. Neue oder anhaltende Kopfschmerzen ärztlich abklären; bei plötzlich extrem starken Schmerzen sofort den Notruf wählen."],
+      ar: ["الوقاية من الصداع", "قد يؤدي نقص السوائل وقلة النوم والانقطاع المفاجئ عن الكافيين إلى الصداع. اشرب كمية كافية من الماء بين الإفطار والسحور، وقلّل الكافيين تدريجيًا. استشر الطبيب عند ظهور صداع جديد أو مستمر، واتصل بالطوارئ فورًا إذا كان الصداع مفاجئًا وشديدًا للغاية."] },
+    { de: ["In Bewegung bleiben", "Ein entspannter Spaziergang nach dem Iftar kann das Wohlbefinden fördern. Planen Sie anstrengendes Training nach dem Fastenbrechen ein, wenn Sie ausreichend getrunken haben und sich wohlfühlen."],
+      ar: ["حافظ على نشاطك البدني", "قد يساعد المشي الهادئ بعد الإفطار على تحسين الشعور بالراحة. اجعل التمارين المجهدة بعد الإفطار، حين تكون قد شربت كمية كافية من السوائل وتشعر بأنك بخير."] },
+    { de: ["Auf ausreichend Schlaf achten", "Die meisten Erwachsenen benötigen sieben bis neun Stunden Schlaf innerhalb von 24 Stunden. Planen Sie feste Ruhezeiten ein. Ein kurzer Mittagsschlaf von 20 bis 30 Minuten kann bei Müdigkeit helfen."],
+      ar: ["احرص على النوم الكافي", "يحتاج معظم البالغين إلى سبع إلى تسع ساعات من النوم خلال 24 ساعة. خصّص أوقاتًا منتظمة للراحة، وقد تساعد قيلولة قصيرة من 20 إلى 30 دقيقة على تخفيف التعب."] },
+    { de: ["Blutdruck regelmäßig kontrollieren", "Wenn Sie Bluthochdruck haben, messen Sie Ihren Blutdruck nach dem vereinbarten Plan. Ändern Sie Medikamente nicht eigenständig. Brechen Sie bei starkem Schwindel das Fasten ab und lassen Sie Beschwerden oder auffällig niedrige Werte ärztlich abklären."],
+      ar: ["راقب ضغط الدم بانتظام", "إذا كنت تعاني من ارتفاع ضغط الدم، فقِس ضغطك وفق الخطة المتفق عليها مع طبيبك. لا تعدّل أدويتك من تلقاء نفسك. اقطع الصيام عند الشعور بدوار شديد، واستشر الطبيب عند ظهور أعراض أو تسجيل قراءات منخفضة بشكل ملحوظ."] },
+    { de: ["Diabetes: Blutzucker kontrollieren", "Fasten Sie nur nach individueller ärztlicher Risikoeinschätzung. Messen Sie Ihren Blutzucker nach Plan und bei Beschwerden. Beenden Sie das Fasten bei Werten unter 70 mg/dl (3,9 mmol/l), über 300 mg/dl (16,7 mmol/l) oder bei Symptomen einer Unter- oder Überzuckerung."],
+      ar: ["السكري: راقب مستوى سكر الدم", "لا تصم إلا بعد تقييم طبي لمخاطرك الفردية. قِس سكر الدم وفق الخطة المتفق عليها وعند ظهور أعراض. اقطع الصيام إذا كان السكر أقل من 70 ملغ/دل (3.9 مليمول/لتر) أو أعلى من 300 ملغ/دل (16.7 مليمول/لتر)، أو عند ظهور أعراض انخفاضه أو ارتفاعه."] },
+    { de: ["Unterzuckerung richtig behandeln", "Zittern, Schwitzen und Heißhunger können Warnzeichen sein. Brechen Sie das Fasten ab. Erwachsene, die sicher schlucken können, nehmen 15 g schnell wirksame Kohlenhydrate (z. B. Traubenzucker), messen nach 15 Minuten erneut und wiederholen dies bei weiterhin niedrigem Wert. Bei Bewusstlosigkeit nichts einflößen und sofort den Notruf wählen."],
+      ar: ["التعامل الصحيح مع انخفاض سكر الدم", "قد تكون الرجفة والتعرّق والجوع الشديد علامات على انخفاض السكر. اقطع الصيام. على البالغ القادر على البلع بأمان تناول 15 غرامًا من الكربوهيدرات سريعة الامتصاص، مثل أقراص الغلوكوز، ثم إعادة القياس بعد 15 دقيقة وتكرار ذلك إذا بقي السكر منخفضًا. عند فقدان الوعي لا تعطِ المصاب شيئًا عن طريق الفم واتصل بالطوارئ فورًا."] },
+    { de: ["Zähne und Mund pflegen", "Putzen Sie Ihre Zähne zweimal täglich mit fluoridhaltiger Zahnpasta und reinigen Sie täglich die Zahnzwischenräume. Trinken Sie außerhalb der Fastenzeit ausreichend, um Mundtrockenheit entgegenzuwirken."],
+      ar: ["العناية بالفم والأسنان", "نظّف أسنانك مرتين يوميًا بمعجون يحتوي على الفلورايد، ونظّف ما بين الأسنان يوميًا. واحرص على شرب كمية كافية من الماء خارج ساعات الصيام للتخفيف من جفاف الفم."] },
+    { de: ["Verstopfung vorbeugen", "Ballaststoffe aus Gemüse, Obst, Vollkornprodukten und Hülsenfrüchten unterstützen die Verdauung. Steigern Sie die Menge langsam und trinken Sie ausreichend zwischen Iftar und Suhur. Auch regelmäßige Bewegung kann helfen."],
+      ar: ["الوقاية من الإمساك", "تساعد الألياف الموجودة في الخضروات والفواكه والحبوب الكاملة والبقوليات على تحسين الهضم. زد كميتها تدريجيًا، واشرب كمية كافية من الماء بين الإفطار والسحور. وقد تساعد الحركة المنتظمة أيضًا."] },
+    { de: ["Sodbrennen lindern", "Essen Sie kleinere Portionen und meiden Sie Speisen, die bei Ihnen Sodbrennen auslösen. Legen Sie sich möglichst erst drei Stunden nach größeren Mahlzeiten hin. Bei nächtlichen Beschwerden kann ein erhöhtes Kopfende helfen. Anhaltende Beschwerden ärztlich abklären."],
+      ar: ["التخفيف من حرقة المعدة", "تناول وجبات أصغر وتجنّب الأطعمة التي تسبب لك حرقة المعدة. حاول ألا تستلقي إلا بعد مرور ثلاث ساعات على الوجبات الكبيرة. وقد يفيد رفع رأس السرير عند ظهور الأعراض ليلًا. استشر الطبيب إذا استمرت الأعراض."] },
+    { de: ["Reizdarm im Ramadan", "Essen Sie langsam und in kleinen Portionen. Reduzieren Sie Lebensmittel, die bei Ihnen Blähungen oder Bauchschmerzen auslösen, etwa bestimmte Süßstoffe oder kohlensäurehaltige Getränke. Blut im Stuhl, unbeabsichtigter Gewichtsverlust oder Fieber müssen ärztlich abgeklärt werden."],
+      ar: ["القولون العصبي في رمضان", "تناول الطعام ببطء وبكميات صغيرة. قلّل الأطعمة والمشروبات التي تسبب لك الانتفاخ أو آلام البطن، مثل بعض المحليات والمشروبات الغازية. ويجب مراجعة الطبيب عند وجود دم في البراز أو فقدان وزن غير مقصود أو حمى."] },
+    { de: ["Vitamine und ausgewogene Ernährung", "Eine abwechslungsreiche Ernährung mit Gemüse, Obst, Vollkornprodukten und Eiweißquellen versorgt den Körper mit vielen wichtigen Nährstoffen. Nehmen Sie hoch dosierte Vitaminpräparate nicht eigenständig ein. Ob Vitamin-D-Präparate oder Bluttests nötig sind, hängt von Ihrem individuellen Risiko ab."],
+      ar: ["الفيتامينات والتغذية المتوازنة", "يمدّ الغذاء المتنوع، الذي يشمل الخضروات والفواكه والحبوب الكاملة ومصادر البروتين، الجسم بالعديد من العناصر الغذائية المهمة. لا تتناول مكملات الفيتامينات بجرعات عالية من تلقاء نفسك. وتتوقف الحاجة إلى مكملات فيتامين د أو فحوص الدم على عوامل الخطورة الخاصة بك."] },
+    { de: ["Medikamente sicher einnehmen", "Ändern Sie Einnahmezeiten oder Dosierungen nur nach Rücksprache mit Arzt oder Apotheker. Retardtabletten dürfen nur geteilt werden, wenn dies für das konkrete Präparat erlaubt ist. Nutzen Sie bei Bedarf Erinnerungen auf Ihrem Handy."],
+      ar: ["تناول الأدوية بأمان", "لا تغيّر مواعيد تناول الأدوية أو جرعاتها إلا بعد استشارة الطبيب أو الصيدلي. ولا تقسّم الأقراص ممتدة المفعول إلا إذا كان تقسيم المستحضر المحدد مسموحًا به. يمكنك استخدام التنبيهات على هاتفك للتذكير بمواعيد الدواء."] },
+    { de: ["Sich vor Hitze schützen", "Vermeiden Sie bei großer Hitze körperliche Anstrengung in der Sonne. Halten Sie sich möglichst an kühlen, schattigen Orten auf. Trinken Sie außerhalb der Fastenzeit ausreichend. Bei Anzeichen eines Hitzeschadens brechen Sie das Fasten ab und holen Sie medizinische Hilfe."],
+      ar: ["احمِ نفسك من الحر", "تجنّب المجهود البدني تحت أشعة الشمس في الطقس شديد الحرارة، وابقَ قدر الإمكان في أماكن باردة ومظللة. اشرب كمية كافية من الماء خارج ساعات الصيام. وإذا ظهرت عليك علامات الإجهاد الحراري أو الإصابة بسبب الحر، فاقطع الصيام واطلب المساعدة الطبية."] },
+    { de: ["Erkältung und Grippe", "Gönnen Sie sich bei einem Infekt Ruhe und ausreichend Flüssigkeit. Bei Fieber, deutlicher Schwäche oder Austrocknung sollten Sie das Fasten unterbrechen und bei Bedarf ärztlichen Rat einholen. Bei schwerer Atemnot sofort den Notruf wählen."],
+      ar: ["الزكام والإنفلونزا", "احرص عند الإصابة بعدوى على الراحة وشرب كمية كافية من السوائل. عند الحمى أو الضعف الشديد أو الجفاف، اقطع الصيام واستشر الطبيب عند الحاجة. وفي حال ضيق التنفس الشديد اتصل بالطوارئ فورًا."] },
+    { de: ["Warnzeichen ernst nehmen", "Brechen Sie bei starkem Schwindel, sehr geringer Urinmenge oder deutlich dunklem Urin das Fasten ab und lassen Sie sich zeitnah ärztlich beraten. Bei akuten Brustschmerzen, schwerer Atemnot oder Bewusstlosigkeit sofort den örtlichen Notruf wählen (in Deutschland und der EU: 112)."],
+      ar: ["خذ علامات الخطر على محمل الجد", "اقطع الصيام عند الشعور بدوار شديد أو انخفاض كمية البول بشكل ملحوظ أو تغير لونه إلى لون داكن جدًا، واطلب المشورة الطبية في أقرب وقت. عند حدوث ألم حاد في الصدر أو ضيق شديد في التنفس أو فقدان الوعي، اتصل فورًا برقم الطوارئ المحلي (112 في ألمانيا والاتحاد الأوروبي)."] },
+    { de: ["Die letzten zehn Nächte", "Längere Gebete und veränderte Schlafzeiten können anstrengend sein. Planen Sie Erholungspausen ein, trinken Sie zwischen Iftar und Suhur ausreichend und achten Sie auch in diesen besonderen Nächten auf genügend Schlaf."],
+      ar: ["العشر الأواخر من رمضان", "قد تكون إطالة الصلاة وتغيّر أوقات النوم مرهقَين. خصّص فترات للراحة، واشرب كمية كافية من الماء بين الإفطار والسحور، واحرص على النوم الكافي حتى في هذه الليالي المباركة."] },
+    { de: ["Tarawih: Gelenke und Rücken schonen", "Stehen Sie nach der Niederwerfung langsam auf, besonders wenn Ihnen leicht schwindelig wird. Bewegen Sie Ihre Beine in den Pausen. Bei Knie- oder Rückenbeschwerden können Sie bei Bedarf im Sitzen beten."],
+      ar: ["صلاة التراويح وصحة المفاصل والظهر", "انهض ببطء بعد السجود، خاصة إذا كنت عرضة للدوار. حرّك ساقيك أثناء فترات الاستراحة. وإذا كنت تعاني من آلام الركبتين أو الظهر، فيمكنك الصلاة جالسًا عند الحاجة."] },
+    { de: ["Stress reduzieren und innere Ruhe finden", "Hunger und Schlafmangel können die Reizbarkeit verstärken. Probieren Sie eine ruhige Atemübung: vier Sekunden einatmen und sechs Sekunden ausatmen, sofern es angenehm ist. Gönnen Sie sich Pausen und suchen Sie bei anhaltender seelischer Belastung Unterstützung."],
+      ar: ["خفّف التوتر واستعد هدوءك النفسي", "قد يزيد الجوع وقلة النوم من سرعة الانفعال. جرّب تمرينًا هادئًا للتنفس: الشهيق لأربع ثوانٍ والزفير لست ثوانٍ، ما دام ذلك مريحًا لك. خذ فترات للراحة واطلب الدعم إذا استمر الضغط النفسي."] },
+    { de: ["Ein gesundes Gewicht im Blick behalten", "Fasten führt nicht automatisch zu einer Gewichtsabnahme. Achten Sie beim Iftar und Suhur auf ausgewogene Mahlzeiten und angemessene Portionen. Essen Sie langsam und orientieren Sie sich an Ihrem Sättigungsgefühl."],
+      ar: ["حافظ على وزن صحي", "لا يؤدي الصيام بالضرورة إلى فقدان الوزن. احرص على تناول وجبات متوازنة وبكميات معتدلة في الإفطار والسحور. تناول الطعام ببطء وانتبه إلى شعورك بالشبع."] },
+    { de: ["Kinder und Jugendliche schützen", "Kinder vor der Pubertät sind religiös nicht zum Fasten verpflichtet. Lassen Sie Kinder nicht unter Druck fasten oder auf notwendige Flüssigkeit verzichten. Bei Jugendlichen mit Erkrankungen sollte die Entscheidung über das Fasten ärztlich begleitet werden. Achten Sie auf ausreichend Nahrung, Flüssigkeit und Schlaf."],
+      ar: ["صحة الأطفال والمراهقين", "لا يجب الصيام شرعًا على الأطفال قبل البلوغ. لا تضغط على الطفل ليصوم ولا تحرمه من السوائل التي يحتاج إليها. وينبغي استشارة الطبيب بشأن صيام المراهقين المصابين بأمراض. احرص على حصولهم على ما يكفي من الغذاء والسوائل والنوم."] },
+    { de: ["Schwangerschaft und Stillzeit", "Besprechen Sie einen Fastenwunsch vorab mit Ihrer Frauenärztin, Ihrem Frauenarzt oder Ihrer Hebamme. Bei gesundheitlichen Risiken für Mutter oder Kind sollte auf das Fasten verzichtet werden. Bei starkem Schwindel, verminderten Kindsbewegungen, Blutungen oder schmerzhaften Wehen sofort das Fasten abbrechen und medizinische Hilfe suchen."],
+      ar: ["الصيام أثناء الحمل والرضاعة", "إذا كنتِ ترغبين في الصيام، فاستشيري مسبقًا طبيب النساء والتوليد أو القابلة. عند وجود مخاطر صحية على الأم أو الطفل، ينبغي عدم الصيام. وإذا شعرتِ بدوار شديد أو لاحظتِ قلة حركة الجنين أو حدوث نزيف أو تقلصات رحمية مؤلمة، فاقطعي الصيام فورًا واطلبي المساعدة الطبية."] },
+    { de: ["Den Übergang nach Ramadan planen", "Stimmen Sie rechtzeitig mit Ihrem Arzt ab, wie Sie Medikamente und Kontrollmessungen nach Ramadan wieder an Ihren Alltag anpassen. Ändern Sie Dosierungen nicht eigenständig. Kontrollieren Sie Blutdruck oder Blutzucker weiterhin nach Ihrem individuellen Plan."],
+      ar: ["استعد لما بعد رمضان", "اتفق مع طبيبك مسبقًا على كيفية إعادة تنظيم مواعيد الأدوية والقياسات بعد رمضان بما يناسب حياتك اليومية. لا تعدّل الجرعات من تلقاء نفسك، وواصل قياس ضغط الدم أو سكر الدم وفق خطتك الخاصة."] },
+    { de: ["Gesund ins Eid al-Fitr starten", "Genießen Sie das Fest des Fastenbrechens mit ausgewogenen Mahlzeiten und Süßigkeiten in Maßen. Behalten Sie gesunde Gewohnheiten aus dem Ramadan bei: regelmäßige Bewegung, ausreichend Wasser und bewusste Ernährung. Ein gesegnetes und gesundes Fest!"],
+      ar: ["عيد فطر مبارك وصحة دائمة", "استمتع بعيد الفطر بتناول وجبات متوازنة والحلويات باعتدال. وحافظ على العادات الصحية التي اكتسبتها في رمضان: الحركة المنتظمة، وشرب كمية كافية من الماء، والتغذية المتوازنة. عيد مبارك ودمتم بصحة وعافية!"] }
+  ];
+
+  var ICONS = {
+    start: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    themen: '<path d="M4 6h16M4 12h16M4 18h10"/>',
+    zeiten: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    quiz: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>',
+    praxis: '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>'
+  };
+  var VIEWS = ["start", "themen", "zeiten", "quiz", "praxis"], LEGAL = ["impressum", "datenschutz"];
+  var LEGALTXT = {
+    impressum: '<h2>Impressum</h2><p><strong>Angaben gemäß § 5 DDG</strong></p><p>Dr. Aref El-Sabbagh<br>Bahnhofstraße 13<br>44623 Herne</p><p><strong>Kontakt</strong><br>E-Mail: arefsabbagh89@gmail.com</p><p><strong>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</strong><br>Dr. Aref El-Sabbagh, Anschrift wie oben</p>',
+    datenschutz: '<h2>Datenschutzerklärung</h2><h3>1. Verantwortlicher</h3><p>Dr. Aref El-Sabbagh, Bahnhofstraße 13, 44623 Herne, E-Mail: arefsabbagh89@gmail.com</p><h3>2. Nutzung der Seite ohne Konto</h3><p>Die Seite benötigt kein Benutzerkonto und setzt keine Cookies. Es gibt keine Werbung und keine Analyse- oder Tracking-Dienste.</p><h3>3. Speicherung auf Ihrem Gerät</h3><p>Ihre Einstellungen (Sprache, Stadt, Trinkmenge und Trinkziel, Quiz-Antworten) werden nur lokal im Browser Ihres Geräts gespeichert (Local Storage). Sie werden nicht an uns übertragen. Sie können sie jederzeit über die Browser-Einstellungen löschen.</p><h3>4. Standort</h3><p>Die Gebetszeiten werden aus der gewählten Stadt berechnet. Ihr Standort wird nicht automatisch abgefragt.</p><h3>5. Hosting</h3><p>Beim Aufruf der Seite werden technisch bedingt Verbindungsdaten (zum Beispiel IP-Adresse, Zeitpunkt, Browsertyp) durch den Hosting-Anbieter verarbeitet, damit die Seite ausgeliefert werden kann (Art. 6 Abs. 1 lit. f DSGVO).</p><h3>6. Warteliste</h3><p>Wenn Sie sich in die Warteliste eintragen, verarbeiten wir Ihre E-Mail-Adresse, um Sie über die App zu informieren (Art. 6 Abs. 1 lit. a DSGVO). Die Einwilligung können Sie jederzeit per E-Mail widerrufen.</p><h3>7. Unterstützung per PayPal</h3><p>Wenn Sie die App über den PayPal-Link unterstützen, werden Sie zu PayPal weitergeleitet. Dort gelten die Datenschutzbestimmungen von PayPal. Wir erhalten nur die Angaben, die PayPal uns zur Zahlung übermittelt.</p><h3>8. Ihre Rechte</h3><p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Wenden Sie sich dazu an die oben genannte E-Mail-Adresse. Außerdem können Sie sich bei einer Datenschutzaufsichtsbehörde beschweren, in Nordrhein-Westfalen bei der Landesbeauftragten für Datenschutz und Informationsfreiheit (LDI NRW).</p>'
+  };
+  var LEGALAR = { impressum: '<h2>بيانات النشر (Impressum)</h2><p><strong>البيانات وفق المادة 5 من قانون الخدمات الرقمية الألماني (DDG)</strong></p><p><bdi>Dr. Aref El-Sabbagh</bdi><br><bdi>Bahnhofstraße 13</bdi><br><bdi>44623 Herne</bdi></p><p><strong>للتواصل</strong><br>البريد الإلكتروني: <bdi>arefsabbagh89@gmail.com</bdi></p><p><strong>المسؤول عن المحتوى وفق المادة 18 الفقرة 2 من MStV</strong><br><bdi>Dr. Aref El-Sabbagh</bdi>، العنوان كما أعلاه</p><p class="nt">ترجمة للتسهيل. عند الاختلاف تُعتمد النسخة الألمانية.</p>', datenschutz: '<h2>سياسة الخصوصية</h2><h3>1. الجهة المسؤولة</h3><p><bdi>Dr. Aref El-Sabbagh</bdi>، <bdi>Bahnhofstraße 13, 44623 Herne</bdi>، البريد الإلكتروني: <bdi>arefsabbagh89@gmail.com</bdi></p><h3>2. استخدام الصفحة دون حساب</h3><p>لا تحتاج الصفحة إلى حساب مستخدم ولا تستخدم ملفات تعريف الارتباط (الكوكيز). لا توجد إعلانات ولا خدمات تحليل أو تتبّع.</p><h3>3. التخزين على جهازك</h3><p>تُحفظ إعداداتك (اللغة والمدينة وكمية الماء وهدف الشرب وإجابات الاختبار) محليًا في متصفح جهازك فقط (Local Storage). لا تُرسل إلينا، ويمكنك حذفها في أي وقت من إعدادات المتصفح.</p><h3>4. الموقع</h3><p>تُحسب أوقات الصلاة من المدينة التي تختارها. لا يُطلب موقعك تلقائيًا.</p><h3>5. الاستضافة</h3><p>عند فتح الصفحة تعالج جهة الاستضافة بيانات الاتصال التقنية (مثل عنوان IP ووقت الدخول ونوع المتصفح) لتقديم الصفحة (المادة 6 الفقرة 1 حرف f من اللائحة العامة لحماية البيانات DSGVO).</p><h3>6. قائمة الانتظار</h3><p>عند تسجيلك في قائمة الانتظار نعالج بريدك الإلكتروني لإبلاغك عن التطبيق (المادة 6 الفقرة 1 حرف a من DSGVO). يمكنك سحب موافقتك في أي وقت عبر البريد الإلكتروني.</p><h3>7. الدعم عبر PayPal</h3><p>عند دعم التطبيق عبر رابط PayPal يتم تحويلك إلى PayPal، وتسري هناك سياسة الخصوصية الخاصة بهم. لا نتلقى إلا البيانات التي ترسلها PayPal لإتمام الدفع.</p><h3>8. حقوقك</h3><p>لك الحق في الاطلاع والتصحيح والحذف وتقييد المعالجة ونقل البيانات والاعتراض. تواصل معنا عبر البريد الإلكتروني أعلاه. ويمكنك أيضًا تقديم شكوى إلى سلطة حماية البيانات، وفي ولاية شمال الراين-ويستفاليا إلى LDI NRW.</p><p class="nt">ترجمة للتسهيل. عند الاختلاف تُعتمد النسخة الألمانية.</p>' };
+  function vLegal(v) {
+    var ar = S.lang === "ar";
+    return '<section class="legal" dir="' + (ar ? "rtl" : "ltr") + '" lang="' + S.lang + '">' + (ar ? LEGALAR[v] : LEGALTXT[v]) + '</section><button type="button" class="lk" data-nav="start">' + (ar ? "\u2192 " + U().nav.start : "\u2190 Start") + "</button>";
+  }
+
+  var S = { lang: "de", view: "start", city: 18, date: null, qi: 0, picked: null, score: 0, done: false, checks: {}, copyMsg: "", copyBox: "" };
+
+  function $(id) { return document.getElementById(id); }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function ymd(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function write(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function fill(s, o) { return s.replace(/\{(\w+)\}/g, function (m, k) { return o[k]; }); }
+  function U() { return UI[S.lang]; }
+
+  /* Gebetszeiten: Sonnenstand-Berechnung nach dem Verfahren der Muslim World League (Fajr 18°). */
+  function tzOffset(tz, y, m, d) {
+    var dt = new Date(Date.UTC(y, m - 1, d, 12)), p = {};
+    try {
+      new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric" }).formatToParts(dt).forEach(function (x) { p[x.type] = x.value; });
+      return (Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second) - dt.getTime()) / 36e5;
+    } catch (e) { return NaN; }
+  }
+  function prayer(y, m, d, c) {
+    var R = Math.PI / 180;
+    function sin(a) { return Math.sin(a * R); }
+    function cos(a) { return Math.cos(a * R); }
+    function fixA(a) { return a - 360 * Math.floor(a / 360); }
+    function fixH(h) { return h - 24 * Math.floor(h / 24); }
+    var yy = y, mm = m;
+    if (mm <= 2) { yy -= 1; mm += 12; }
+    var A = Math.floor(yy / 100), B = 2 - A + Math.floor(A / 4);
+    var jd0 = Math.floor(365.25 * (yy + 4716)) + Math.floor(30.6001 * (mm + 1)) + d + B - 1524.5 - c.lng / 360;
+    function sp(t) {
+      var D = jd0 + t / 24 - 2451545.0, g = fixA(357.529 + 0.98560028 * D), q = fixA(280.459 + 0.98564736 * D);
+      var L = fixA(q + 1.915 * sin(g) + 0.020 * sin(2 * g)), e = 23.439 - 0.00000036 * D;
+      var RA = fixH(Math.atan2(cos(e) * sin(L), cos(L)) / R / 15);
+      var eq = q / 15 - RA; eq = eq > 12 ? eq - 24 : (eq < -12 ? eq + 24 : eq);
+      return { decl: Math.asin(sin(e) * sin(L)) / R, eqt: eq };
+    }
+    function at(angle, t, ccw) {
+      var s = sp(t), noon = fixH(12 - s.eqt);
+      var a = (-sin(angle) - sin(s.decl) * sin(c.lat)) / (cos(s.decl) * cos(c.lat));
+      if (a < -1 || a > 1) return NaN;
+      var h = Math.acos(a) / R / 15;
+      return noon + (ccw ? -h : h);
+    }
+    var f = 5, s = 18;
+    for (var i = 0; i < 2; i++) { f = at(18, f, true); s = at(0.833, s, false); }
+    var tz = tzOffset(c.tz, y, m, d), off = tz - c.lng / 15;
+    /* 2 Minuten Sicherheitszuschlag beim Iftar */
+    return { fajr: f + off, maghrib: s + off + 2 / 60 };
+  }
+  function hm(h) {
+    if (isNaN(h)) return "–";
+    h = h - 24 * Math.floor(h / 24);
+    var m = Math.round(h * 60);
+    return pad(Math.floor(m / 60) % 24) + ":" + pad(m % 60);
+  }
+  function dur(f, s) {
+    var x = s - f; if (isNaN(x)) return "–";
+    var m = Math.round(x * 60);
+    return Math.floor(m / 60) + ":" + pad(m % 60);
+  }
+  function daysUntil() {
+    var n = new Date(), a = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+    return Math.round((new Date(RAMADAN_START[0], RAMADAN_START[1] - 1, RAMADAN_START[2]) - a) / 864e5);
+  }
+  function daysWord(n) {
+    if (S.lang === "de") return n === 1 ? "Tag bis Ramadan" : "Tage bis Ramadan";
+    if (n === 1) return "يوم واحد حتى رمضان";
+    if (n === 2) return "يومان حتى رمضان";
+    return (n >= 3 && n <= 10) ? "أيام حتى رمضان" : "يومًا حتى رمضان";
+  }
+  function tipState() {
+    var n = new Date(), a = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+    var d = Math.round((a - new Date(RAMADAN_START[0], RAMADAN_START[1] - 1, RAMADAN_START[2])) / 864e5) + 1;
+    return { day: Math.min(30, Math.max(1, d)), phase: d < 1 ? "pre" : (d > 30 ? "post" : "on") };
+  }
+  function fmtDay(d) { return d.toLocaleDateString(U().locale, { weekday: "short", day: "numeric", month: "short" }); }
+  function fmtDate(d) { return d.toLocaleDateString(U().locale, { day: "numeric", month: "long" }); }
+
+  function cname(c) { return S.lang === "ar" ? c.ar : c.de; }
+  function cityOptions() {
+    var u = U(), html = "";
+    [0, 3, 1, 2].forEach(function (g) {
+      html += '<optgroup label="' + esc(u.cityGroups[g]) + '">';
+      CITIES.forEach(function (c, i) { if (c.g === g) html += '<option value="' + i + '"' + (i === S.city ? " selected" : "") + ">" + esc(cname(c)) + "</option>"; });
+      html += "</optgroup>";
+    });
+    return html;
+  }
+  function timesFor(dateObj) {
+    var c = CITIES[S.city];
+    return prayer(dateObj.getFullYear(), dateObj.getMonth() + 1, dateObj.getDate(), c);
+  }
+
+  /* Ansichten */
+  /* ---- PWA: Installation ---- */
+  var pwaPrompt = null;
+  function pwaStandalone() { return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true; }
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); pwaPrompt = e; });
+  window.addEventListener("appinstalled", function () { pwaPrompt = null; if (S.view === "start") render(); });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("#pwaBtn"); if (!b) return;
+    if (pwaPrompt) { pwaPrompt.prompt(); pwaPrompt.userChoice.then(function () { pwaPrompt = null; render(); }); return; }
+    var d = document.querySelector(".pwahow"); if (d) { d.open = true; S.pwaOpen = true; d.scrollIntoView({ block: "center" }); }
+  });
+  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    window.addEventListener("load", function () {
+      var had = !!navigator.serviceWorker.controller, reloading = false;
+      navigator.serviceWorker.addEventListener("controllerchange", function () { if (had && !reloading) { reloading = true; location.reload(); } });
+      navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function (reg) { reg.update(); }).catch(function () {});
+    });
+  }
+
+  function vStart() {
+    var u = U(), c = CITIES[S.city], now = new Date(), tt = timesFor(now);
+    var h = '<section><div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="q" placeholder="' + esc(u.searchPh) + '" aria-label="' + esc(u.searchPh) + '" autocomplete="off"></div><div class="stack" id="qres" style="margin-top:10px"></div></section>';
+    var alertHtml = '<section class="alert" aria-labelledby="emTitle"><div><strong id="emTitle">' + u.emTitle + "</strong><p>" + u.emText + '</p></div><button type="button" id="emBtn">' + u.emBtn + "</button></section>";
+    var ts = tipState(), tip = TIPS[ts.day - 1][S.lang];
+    var sentence = tip[1].split("\n")[0].split(/(?<=[.!?\u061f])\s+/)[0], dn = ("0" + ts.day).slice(-2);
+    var hTip = '<section><div class="tipcard"><div class="tipmeta"><span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>' + u.tipH + '</span><span>' + (ts.phase === "pre" ? u.tipPre + " \u00b7 " : "") + '<span class="t">' + dn + " / 30</span></span></div><h2>" + tip[0] + '</h2><p class="teaser">' + sentence + '</p><button type="button" class="more" data-tips="1" data-tipday="' + ts.day + '">' + u.tipRead + ' <i aria-hidden="true">\u2192</i></button></div></section>';
+    var hAl = alertHtml;
+    var hSave = h; h = '<section><h2>' + u.topicsH + '</h2><div class="stack">';
+    TOPICS.forEach(function (t) { h += topicBtn(t); });
+    h += "</div></section>"; var hTop = h; h = hSave;
+    var nowC = new Intl.DateTimeFormat("en-GB", { timeZone: c.tz, hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(now), nh = 0;
+    nowC.forEach(function (x) { if (x.type === "hour") nh += +x.value; if (x.type === "minute") nh += +x.value / 60; });
+    var frac = Math.max(0, Math.min(1, (nh - tt.fajr) / (tt.maghrib - tt.fajr))), dm = Math.round((tt.maghrib - tt.fajr) * 60);
+    var sunUp = '<path d="M4 19h16M7 19a5 5 0 0 1 10 0M12 4v7M9.2 6.8L12 4l2.8 2.8M4.2 14.3l1.3.9M19.8 14.3l-1.3.9"/>', sunDown = '<path d="M4 19h16M7 19a5 5 0 0 1 10 0M12 11V4M9.2 8.2L12 11l2.8-2.8M4.2 14.3l1.3.9M19.8 14.3l-1.3.9"/>';
+    var hTm = '<section><div class="tcard"><div class="th"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><b>' + esc(cname(c)) + '</b><span class="td">' + fmtDate(now) + '</span></div><div class="tcols"><div class="tcol"><svg viewBox="0 0 24 24" aria-hidden="true">' + sunUp + '</svg><small>' + u.suhurEnd + '</small><b class="t">' + hm(tt.fajr) + '</b></div><div class="tcol"><svg viewBox="0 0 24 24" aria-hidden="true">' + sunDown + '</svg><small>' + u.iftar + '</small><b class="t">' + hm(tt.maghrib) + '</b></div></div><div class="prog2" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(frac * 100) + '"><i style="width:' + Math.round(frac * 100) + '%"></i></div><p class="dd">' + u.duration + ': <span class="t">' + Math.floor(dm / 60) + " " + u.hours + " " + (dm % 60) + " " + u.minWord + '</span></p><button type="button" class="lk" data-go="zeiten"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>' + u.allTimes + ' <i aria-hidden="true">\u2192</i></button></div></section>';
+    h += hAl + hTm + hTip + hTop;
+    h += '<section><div class="card drink"><div class="dh"><span class="tile" style="--tc:#1F9D8F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4s4 4.2 4 7a4 4 0 0 1-8 0c0-2.800 4-7 4-7z"/><path d="M16 11s3 3.200 3 5.200a3 3 0 0 1-6 0c0-2 3-5.200 3-5.200z"/></svg></span><div><h2>' + u.drinkTitle + '</h2><p>' + u.drinkSub2 + '</p></div></div><div class="ring" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="rbg" cx="60" cy="60" r="52"/><circle class="rfg" id="rfg" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/></svg><div class="rin"><svg class="rdrop" viewBox="0 0 24 24"><path d="M12 3s6.500 6.800 6.500 11.200a6.500 6.500 0 0 1-13 0C5.500 9.800 12 3 12 3z"/></svg><b class="t" id="rml"></b><small id="rof"></small><span class="t" id="rpct"></span></div></div><p class="cnt" id="tally"></p><div class="glasses" id="glasses"></div><div class="info" id="left"></div><div class="goal"><span>' + u.goalL + '</span><button type="button" class="gb" id="gm" aria-label="-">−</button><b class="t" id="gval"></b><button type="button" class="gb" id="gp" aria-label="+">+</button></div><h3 class="wh">' + u.weekH + '</h3><div class="week" id="wk" aria-hidden="true"></div><div class="tally"><button type="button" class="ghost" id="reset">' + u.reset + '</button></div><div class="note">' + u.drinkNote + "</div></div></section>";
+    var qd = QUIZ[ts.day - 1], qc = qd[S.lang], qk = "ramadan-quiz-" + ts.day, qa = parseInt(read(qk), 10), qans = qa >= 0 && qa < 4;
+    h += '<section><div class="card"><div class="prog">' + u.quizDayH + " \u00b7 " + fill(u.quizDayF, { d: ts.day }) + '</div><p class="q">' + qc.q + '</p><div class="opts">';
+    qc.o.forEach(function (o, i) {
+      var cls = "opt"; if (qans) { if (i === qd.c) cls += " ok"; else if (i === qa) cls += " bad"; }
+      h += '<button type="button" class="' + cls + '" data-dq="' + i + '"' + (qans ? " disabled" : "") + ">" + o + "</button>";
+    });
+    h += "</div>" + (qans ? '<div class="fb" aria-live="polite"><strong>' + (qa === qd.c ? u.right : u.wrong) + "</strong><p>" + qc.e + "</p></div>" : "") + '<button type="button" class="lk" data-go="quiz">' + u.quizAll + ' <i aria-hidden="true">\u2192</i></button></div></section>';
+    var sr = 0, sw = 0, k2, a2;
+    for (k2 = 1; k2 <= 30; k2++) { a2 = parseInt(read("ramadan-quiz-" + k2), 10); if (a2 >= 0 && a2 < 4) { if (a2 === QUIZ[k2 - 1].c) sr++; else sw++; } }
+    if (sr + sw > 0 || ts.phase === "post") {
+      var fin = ts.phase === "post" || (ts.day === 30 && qans);
+      h += '<section><div class="card stat"><h2>' + (fin ? u.stFinal : u.stH + " \u00b7 " + u.stSoFar) + '</h2><div class="stg"><div class="sg ok"><b class="t">' + sr + "</b><small>" + u.stRight + '</small></div><div class="sg bad"><b class="t">' + sw + "</b><small>" + u.stWrong + '</small></div><div class="sg"><b class="t">' + (30 - sr - sw) + "</b><small>" + u.stOpen + "</small></div></div></div></section>";
+    }
+    if (!pwaStandalone()) {
+      h += '<section><div class="card pwa"><h2>' + u.pwaH + '</h2><p>' + u.pwaLead + '</p><button type="button" class="solid" id="pwaBtn">' + u.pwaBtn + '</button>' +
+        '<details class="pwahow"' + (S.pwaOpen ? " open" : "") + '><summary>' + u.pwaHow + '</summary>' +
+        '<h3>' + u.pwaAnd + '</h3><ol><li>' + u.pwaAnd1 + '</li><li>' + u.pwaAnd2 + '</li><li>' + u.pwaAnd3 + '</li></ol>' +
+        '<h3>' + u.pwaIos + '</h3><ol><li>' + u.pwaIos1 + '</li><li>' + u.pwaIos2 + '</li><li>' + u.pwaIos3 + '</li></ol></details></div></section>';
+    }
+    h += '<section><div class="card dash"><h2>' + u.waitH + "</h2><p>" + u.waitText + "</p>" +
+      (WAITLIST_URL ? '<a class="solid" style="display:inline-flex;align-items:center;text-decoration:none" href="' + esc(WAITLIST_URL) + '" target="_blank" rel="noopener">' + u.waitBtn + "</a>" : '<button type="button" class="solid" disabled>' + u.waitSoon + "</button>") + "</div></section>";
+    var base = SUPPORT_URL.replace(/\/+$/, ""), isMe = /^https:\/\/(www\.)?paypal\.me\/[\w.-]+$/i.test(base), okSup = /^https:\/\//.test(SUPPORT_URL);
+    function lnk(href, label, cls) { return '<a class="solid btnlink ' + (cls || "") + '" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + label + "</a>"; }
+    var sup;
+    if (isMe) sup = '<div class="amounts">' + lnk(base + "/2EUR", "2 €") + lnk(base + "/4EUR", "4 €") + lnk(base, u.supOther, "wide") + '</div><div class="note">' + u.supOtherNote + "</div>";
+    else if (okSup) sup = lnk(SUPPORT_URL, u.supBtn);
+    else sup = '<button type="button" class="solid" disabled>' + u.supSoon + "</button>";
+    h += '<section><div class="card"><h2>' + u.supH + "</h2><p>" + u.supText + "</p>" + sup + '<div class="note">' + u.supNote + "</div></div></section>";
+    h += '<footer><p>' + u.foot1 + "</p><p>" + u.foot2 + '</p><p class="legl"><button type="button" class="tl" data-nav="impressum">' + u.legI + '</button> \u00b7 <button type="button" class="tl" data-nav="datenschutz">' + u.legD + "</button></p></footer>";
+    return h;
+  }
+  function vThemen(open) {
+    var u = U(), h = "<section><h2>" + u.topicsH + '</h2><p class="lead">' + u.topicsLead + '</p><div class="search" style="margin-bottom:14px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="q2" placeholder="' + esc(u.topicSearchPh) + '" aria-label="' + esc(u.topicSearchPh) + '" autocomplete="off"></div><div class="stack" id="tstack">';
+    TOPICS.forEach(function (t) {
+      var c = t[S.lang];
+      h += '<details id="t-' + t.id + '" class="topic' + (t.emergency ? " emergency" : "") + '"' + (open["t-" + t.id] ? " open" : "") + ' data-s="' + esc((JSON.stringify(c) + TOPIC_META[t.id][S.lang]).toLowerCase()) + '"><summary>' + topicIcon(t) + topicText(t) + '</summary><div class="body"><ul>';
+      c.l.forEach(function (li) { h += "<li>" + li + "</li>"; });
+      h += "</ul></div></details>";
+    });
+    h += "</div></section>";
+    if (S.tipsOnly) h = ""; else return h;
+    var ts = tipState();
+    h += '<section id="tips"><h2>' + u.tipsH + '</h2><p class="lead">' + u.tipsLead + '</p><div class="stack">';
+    TIPS.forEach(function (tp, i) {
+      var c = tp[S.lang], now = ts.phase === "on" && ts.day === i + 1;
+      if (ts.phase !== "post" && !UNLOCK_ALL && !S.preview && i + 1 > ts.day) {
+        return;
+      }
+      h += '<details id="tip-' + (i + 1) + '"' + (now ? ' class="now"' : "") + (open["tip-" + (i + 1)] ? " open" : "") + "><summary>" + u.tipDay + " " + (i + 1) + " \u00b7 " + c[0] + '</summary><div class="body">' + para(c[1]) + "</div></details>";
+    });
+    h += "</div></section>";
+    if (S.tipsOnly) h += '<button type="button" class="lk" data-nav="themen">' + u.topicsH + ' <i aria-hidden="true">\u2192</i></button>';
+    return h;
+  }
+  function vZeiten() {
+    var u = U(), c = CITIES[S.city], sel = S.date || new Date(RAMADAN_START[0], RAMADAN_START[1] - 1, RAMADAN_START[2]);
+    var tt = timesFor(sel);
+    var h = "<section><h2>" + u.timesH + '</h2><p class="lead">' + u.timesLead + '</p><div class="card"><div class="fields">' +
+      '<div class="field"><label for="city">' + u.city + '</label><select id="city">' + cityOptions() + "</select></div>" +
+      '<div class="field"><label for="date">' + u.date + '</label><input type="date" id="date" value="' + ymd(sel) + '"></div></div>' +
+      '<div class="today"><div class="slot"><small>' + u.suhurEnd + '</small><b class="t">' + hm(tt.fajr) + '</b></div><div class="slot"><small>' + u.iftar + '</small><b class="t">' + hm(tt.maghrib) + "</b></div></div>" +
+      "<p>" + u.duration + ': <span class="t">' + dur(tt.fajr, tt.maghrib) + "</span> " + u.hours + "</p>" +
+      '<div class="note">' + u.timesNote + "</div></div></section>";
+    h += '<section><details><summary>' + u.tableH + "</summary><div class=\"body\"><div class=\"tblwrap\"><table><thead><tr><th>" + u.day + "</th><th>" + u.dateCol + "</th><th>" + u.suhurCol + "</th><th>" + u.iftarCol + "</th></tr></thead><tbody>";
+    for (var i = 0; i < 30; i++) {
+      var d = new Date(RAMADAN_START[0], RAMADAN_START[1] - 1, RAMADAN_START[2] + i), r = timesFor(d);
+      var cls = (ymd(d) === ymd(sel) ? "sel" : "") + (i === 25 ? " special" : ""), tag = i === 25 ? '<span class="tag">' + u.night27 + "</span>" : "";
+      h += '<tr class="' + cls + '"><td><span class="t">' + (i + 1) + "</span></td><td>" + fmtDay(d) + tag + '</td><td><span class="t">' + hm(r.fajr) + '</span></td><td><span class="t">' + hm(r.maghrib) + "</span></td></tr>";
+    }
+    var e1 = new Date(RAMADAN_START[0], RAMADAN_START[1] - 1, RAMADAN_START[2] + 29), e2 = new Date(RAMADAN_START[0], RAMADAN_START[1] - 1, RAMADAN_START[2] + 30);
+    h += '<tr class="special eid"><td colspan="4"><span class="tag">' + u.eid + "</span> " + fmtDay(e1) + " / " + fmtDay(e2) + "<br><small>" + u.eidNote + "</small></td></tr>";
+    return h + "</tbody></table></div></div></details></section>";
+  }
+  function quizN() { var t = tipState(); return (t.phase === "post" || S.preview) ? QUIZ.length : t.day; }
+  function vQuiz() {
+    var u = U(), n = quizN(), h = "<section><h2>" + u.quizH + '</h2><p class="lead">' + u.quizLead + "</p>";
+    if (S.done) {
+      return h + '<div class="card"><div class="score"><span class="t">' + S.score + " / " + n + "</span></div><p>" + fill(u.result, { s: S.score, n: n }) + '</p><button type="button" class="solid" id="again">' + u.again + "</button></div></section>";
+    }
+    var q = QUIZ[S.qi], c = q[S.lang], answered = S.picked !== null;
+    h += '<div class="card"><div class="prog">' + fill(u.qOf, { a: S.qi + 1, b: n }) + '</div><p class="q">' + c.q + '</p><div class="opts">';
+    c.o.forEach(function (o, i) {
+      var cls = "opt";
+      if (answered) { if (i === q.c) cls += " ok"; else if (i === S.picked) cls += " bad"; }
+      h += '<button type="button" class="' + cls + '" data-opt="' + i + '"' + (answered ? " disabled" : "") + ">" + o + "</button>";
+    });
+    h += "</div>";
+    if (answered) {
+      var ok = S.picked === q.c;
+      h += '<div class="fb" aria-live="polite"><strong>' + (ok ? u.right : u.wrong) + "</strong><p>" + c.e + '</p><button type="button" class="solid" id="nextQ">' + (S.qi === n - 1 ? u.finish : u.next) + "</button></div>";
+    }
+    return h + "</div></section>";
+  }
+  function vPraxis(open) {
+    var u = U(), items = CHECKS[S.lang], h = "<section><h2>" + u.praxisH + '</h2><p class="lead">' + u.praxisSub + '</p><div class="card">';
+    items.forEach(function (t, i) {
+      h += '<label class="check"><input type="checkbox" data-chk="' + i + '"' + (S.checks[i] ? " checked" : "") + "><span>" + t + "</span></label>";
+    });
+    h += '<div class="actions"><button type="button" class="solid" id="copy">' + u.copy + '</button><span id="copyMsg" aria-live="polite">' + esc(S.copyMsg) + "</span></div>";
+    if (S.copyBox) h += '<textarea class="copybox" id="copyBox" readonly>' + esc(S.copyBox) + "</textarea>";
+    h += "</div></section><section><h2>" + u.glossH + '</h2><div class="stack">';
+    GLOSS[S.lang].forEach(function (g, i) {
+      h += '<details id="g-' + i + '"' + (open["g-" + i] ? " open" : "") + "><summary>" + g[0] + '</summary><div class="body"><p>' + g[1] + "</p></div></details>";
+    });
+    return h + "</div></section>";
+  }
+
+  function openIds() {
+    var s = {}; document.querySelectorAll("#view details").forEach(function (d) { if (d.open && d.id) s[d.id] = true; }); return s;
+  }
+  function goalGl() { var g = parseInt(read("ramadan-goal"), 10); return (g >= 4 && g <= 16) ? g : TARGET_GLASSES; }
+  function periodDate() {
+    /* Trinktag beginnt mit dem Iftar der gewählten Stadt */
+    var c = CITIES[S.city], now = new Date(), nh = 0;
+    new Intl.DateTimeFormat("en-GB", { timeZone: c.tz, hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(now).forEach(function (x) { if (x.type === "hour") nh += +x.value; if (x.type === "minute") nh += +x.value / 60; });
+    var d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    if (nh < timesFor(now).maghrib) d.setDate(d.getDate() - 1);
+    return d;
+  }
+  function keyFor(d) { return "ramadan-drink-" + ymd(d); }
+  function todayKey() { return keyFor(periodDate()); }
+  function count() { var c = parseInt(read(todayKey()), 10); return (c >= 0 && c <= 16) ? c : 0; }
+  var CUP = '<svg viewBox="0 0 32 32" aria-hidden="true"><path class="cup" d="M8 4.500h16l-2.400 21.700a2 2 0 0 1-2 1.800h-7.200a2 2 0 0 1-2-1.800z"/><path class="wat" d="M9.200 14c2.200-1.500 4.200-1.500 6.300 0s4.200 1.500 7.300 0L21.500 26a1.500 1.500 0 0 1-1.500 1.400h-8a1.500 1.500 0 0 1-1.500-1.400z"/><path class="chk" d="M12.800 19.500l2.600 2.600 4.600-5"/></svg>';
+  function nf(n) { return n.toLocaleString(S.lang === "de" ? "de-DE" : "en-US"); }
+  function drawGlasses() {
+    var g = $("glasses"); if (!g) return;
+    var GOAL_ML = goalGl() * ML, u = U(), c = count(), h = "", ml = c * ML, pct = Math.round(ml / GOAL_ML * 100), left = Math.max(0, GOAL_ML - ml);
+    for (var i = 1; i <= goalGl(); i++) h += '<button type="button" class="glass" data-i="' + i + '" aria-pressed="' + (i <= c) + '" aria-label="' + u.glass + " " + i + '">' + CUP + "<span>" + ML + (S.lang === "de" ? " ml" : " مل") + "</span></button>";
+    g.innerHTML = h;
+    $("tally").textContent = S.lang === "de" ? c + " von " + goalGl() + " Gläsern" : c + " من " + goalGl() + " أكواب";
+    $("rml").textContent = nf(ml); $("rof").textContent = u.drinkOf.replace("{n}", nf(GOAL_ML)); $("rpct").textContent = pct + " %";
+    $("rfg").setAttribute("stroke-dashoffset", String(326.7 * (1 - Math.min(1, ml / GOAL_ML))));
+    $("gval").textContent = nf(GOAL_ML) + (S.lang === "de" ? " ml" : " مل");
+    var pd = periodDate(), bars = "", mx = 1, vals = [], k, v, dd, dl;
+    for (k = 6; k >= 0; k--) { dd = new Date(pd); dd.setDate(pd.getDate() - k); v = parseInt(read(keyFor(dd)), 10); v = (v > 0 ? v : 0) * ML; vals.push([dd, v]); if (v > mx) mx = v; }
+    vals.forEach(function (x) { dl = x[0].toLocaleDateString(u.locale, { weekday: "narrow" }); bars += '<div class="wb"><i style="height:' + Math.round(x[1] / Math.max(mx, GOAL_ML) * 100) + '%" title="' + nf(x[1]) + '"></i><small>' + dl + "</small></div>"; });
+    $("wk").innerHTML = bars;
+    $("left").textContent = left > 0 ? u.drinkLeft.replace("{n}", nf(left)) : u.drinkDone;
+  }
+
+  function renderShell() {
+    var u = U();
+    document.documentElement.lang = S.lang; document.documentElement.dir = u.dir;
+    $("title").textContent = u.title; $("sub").textContent = u.sub2; $("ebT").textContent = u.edition;
+    $("btn-de").setAttribute("aria-pressed", S.lang === "de"); $("btn-ar").setAttribute("aria-pressed", S.lang === "ar");
+    var n = daysUntil();
+    if (n > 0) { $("num").textContent = String(n); $("countT").textContent = daysWord(n); $("countD").textContent = u.dateShort; }
+    else { $("num").textContent = ""; $("countT").textContent = u.started; $("countD").textContent = ""; }
+    var hero = $("hero"); hero.className = "hero " + (S.view === "start" ? "start" : "compact");
+    var nav = '<ul>';
+    VIEWS.forEach(function (v) { nav += '<li><button type="button" data-nav="' + v + '"' + (v === S.view ? ' aria-current="page"' : "") + '><svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[v] + "</svg><span>" + u.nav[v] + "</span></button></li>"; });
+    $("nav").innerHTML = nav + "</ul>";
+  }
+  function render() {
+    var open = openIds(), v = S.view, h;
+    if (LEGAL.indexOf(v) >= 0) h = vLegal(v); else if (v === "themen") h = vThemen(open); else if (v === "zeiten") h = vZeiten(); else if (v === "quiz") h = vQuiz(); else if (v === "praxis") h = vPraxis(open); else h = vStart();
+    $("view").innerHTML = h;
+    renderShell();
+    if (v === "start") drawGlasses();
+  }
+  function go(v, noHash) {
+    S.tipsOnly = false;
+    var pv = v === "vorschau";
+    if (pv) { S.preview = true; S.tipsOnly = true; v = "themen"; }
+    if (VIEWS.indexOf(v) < 0 && LEGAL.indexOf(v) < 0) v = "start";
+    S.view = v;
+    if (!noHash && location.hash !== "#" + v) location.hash = v;
+    render(); window.scrollTo(0, 0);
+    if (pv) { var tp = $("tips"); if (tp) tp.scrollIntoView(); }
+  }
+
+  function copyList() {
+    var items = CHECKS[S.lang], chosen = [];
+    items.forEach(function (t, i) { if (S.checks[i]) chosen.push(t); });
+    if (!chosen.length) chosen = items;
+    var text = (S.lang === "de" ? "Fragen für meinen Arzttermin:\n" : "أسئلة لموعد الطبيب:\n") + chosen.map(function (t) { return "- " + t; }).join("\n");
+    var done = function () { S.copyMsg = U().copied; S.copyBox = ""; render(); };
+    var fail = function () { S.copyMsg = U().copyFail; S.copyBox = text; render(); var b = $("copyBox"); if (b) { b.focus(); b.select(); } };
+    try { navigator.clipboard.writeText(text).then(done, fail); } catch (e) { fail(); }
+  }
+
+  document.addEventListener("click", function (e) {
+    var t = e.target, b;
+    if ((b = t.closest("[data-nav]"))) { go(b.getAttribute("data-nav")); return; }
+    if ((b = t.closest("[data-go]"))) { go(b.getAttribute("data-go")); return; }
+    if ((b = t.closest(".glass"))) {
+      var i = Number(b.getAttribute("data-i")), c = count();
+      write(todayKey(), String(c === i ? i - 1 : i)); drawGlasses(); return;
+    }
+    if (t.closest("#gm") || t.closest("#gp")) {
+      var g = goalGl() + (t.closest("#gp") ? 1 : -1); g = Math.max(4, Math.min(16, g)); write("ramadan-goal", String(g));
+      if (count() > g) write(todayKey(), String(g)); drawGlasses(); return;
+    }
+    if ((b = t.closest("[data-dq]"))) { write("ramadan-quiz-" + tipState().day, b.getAttribute("data-dq")); render(); return; }
+    if (t.closest("#reset")) { write(todayKey(), "0"); drawGlasses(); return; }
+    if (t.closest("#emBtn")) {
+      S.view = "themen"; location.hash = "themen"; render();
+      var d = $("t-notfall"); if (d) { d.open = true; var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; d.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }); }
+      return;
+    }
+    if (t.closest("[data-tips]")) {
+      var tdn = t.closest("[data-tips]").getAttribute("data-tipday");
+      S.view = "themen"; S.tipsOnly = true; location.hash = "themen"; render();
+      var tp = $("tips"); if (tp) tp.scrollIntoView({ block: "start" });
+      var tdd = tdn && $("tip-" + tdn); if (tdd) { tdd.open = true; tdd.scrollIntoView({ block: "start" }); }
+      return;
+    }
+    if ((b = t.closest("[data-topic]"))) {
+      var tid = "t-" + b.getAttribute("data-topic");
+      S.view = "themen"; location.hash = "themen"; render();
+      var td = $(tid); if (td) { td.open = true; td.scrollIntoView({ block: "start" }); }
+      return;
+    }
+    if ((b = t.closest("[data-opt]"))) { if (S.picked === null) { S.picked = Number(b.getAttribute("data-opt")); if (S.picked === QUIZ[S.qi].c) S.score++; render(); } return; }
+    if (t.closest("#nextQ")) { if (S.qi >= quizN() - 1) S.done = true; else { S.qi++; S.picked = null; } render(); window.scrollTo(0, 0); return; }
+    if (t.closest("#again")) { S.qi = 0; S.picked = null; S.score = 0; S.done = false; render(); return; }
+    if (t.closest("#copy")) { copyList(); return; }
+    if (t.closest("#btn-de")) { S.lang = "de"; write("ramadan-lang", "de"); render(); return; }
+    if (t.closest("#btn-ar")) { S.lang = "ar"; write("ramadan-lang", "ar"); render(); return; }
+  });
+  document.addEventListener("input", function (e) {
+    if (e.target && e.target.id === "q2") {
+      var k = e.target.value.trim().toLowerCase();
+      document.querySelectorAll("#tstack details.topic").forEach(function (d) { d.hidden = !!k && d.getAttribute("data-s").indexOf(k) === -1; });
+      return;
+    }
+    if (!e.target || e.target.id !== "q") return;
+    var q = e.target.value.trim().toLowerCase(), box = $("qres"), html = "";
+    if (q) {
+      TOPICS.forEach(function (t) {
+        if ((JSON.stringify(t[S.lang]) + TOPIC_META[t.id][S.lang]).toLowerCase().indexOf(q) !== -1) html += topicBtn(t);
+      });
+      if (!html) html = '<p class="lead">' + U().noRes + "</p>";
+    }
+    box.innerHTML = html;
+  });
+  document.addEventListener("change", function (e) {
+    var t = e.target;
+    if (t.id === "city") { S.city = Number(t.value); write("ramadan-city", String(S.city)); render(); }
+    else if (t.id === "date") { var p = t.value.split("-"); if (p.length === 3) { S.date = new Date(+p[0], +p[1] - 1, +p[2]); render(); } }
+    else if (t.hasAttribute && t.hasAttribute("data-chk")) { S.checks[t.getAttribute("data-chk")] = t.checked; write("ramadan-checks", JSON.stringify(S.checks)); S.copyMsg = ""; S.copyBox = ""; }
+  });
+  window.addEventListener("hashchange", function () { var hv = location.hash.slice(1); if (hv === S.view) return; go(hv, true); });
+
+  var sl = read("ramadan-lang");
+  S.lang = (sl === "ar" || sl === "de") ? sl : ((navigator.language || "").toLowerCase().indexOf("ar") === 0 ? "ar" : "de");
+  var sc = parseInt(read("ramadan-city"), 10); if (sc >= 0 && sc < CITIES.length) S.city = sc;
+  try { S.checks = JSON.parse(read("ramadan-checks") || "{}") || {}; } catch (e) { S.checks = {}; }
+  go(location.hash.slice(1) || "start", true);
+})();
+</script>
+
+</body>
+</html>

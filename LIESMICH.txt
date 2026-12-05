@@ -1,0 +1,33 @@
+MEDINURA – PWA-Paket (installierbare Web-App)
+=============================================
+
+Inhalt
+  index.html            die App (Tipps, Quiz, Zeiten, Trinkplan, Impressum, Datenschutz)
+  manifest.webmanifest  Name, Farben, Vollbild-Modus, Icons
+  sw.js                 Service Worker (Offline-Nutzung und Aktualisierung)
+  icons/                App-Symbole (192, 512, maskable, Apple, Favicon)
+
+WICHTIG: Hosting
+  Eine PWA lässt sich nur von einer eigenen Internetadresse mit HTTPS installieren,
+  nicht von der claude.ai-Seite. Laden Sie dazu den ganzen Ordner (alle Dateien
+  zusammen) bei einem Hoster hoch, zum Beispiel:
+   - Netlify Drop (app.netlify.com/drop): Ordner per Drag-and-drop hochladen, fertig.
+   - Cloudflare Pages oder GitHub Pages (kostenlos).
+   - Eigene Domain (z. B. medinura.de) bei einem beliebigen Webhoster.
+  HTTPS ist bei diesen Diensten automatisch dabei.
+
+Installieren
+  Android (Chrome): Seite öffnen, Button "App installieren" tippen oder Menü ⋮ > "App installieren".
+  iPhone (Safari): Seite öffnen > Teilen > "Zum Home-Bildschirm".
+
+Offline und Aktualisierung
+  Nach dem ersten Öffnen sind alle Tipps und Quizfragen auch ohne Internet verfügbar.
+  Sobald Internet da ist, lädt die App beim Öffnen automatisch die neueste Fassung.
+  Eine neue Fassung ersetzen Sie, indem Sie index.html (und bei Bedarf weitere Dateien)
+  auf dem Hoster überschreiben. Ändern Sie nur Symbole oder Manifest,
+  erhöhen Sie in sw.js die Zahl bei VERSION (z. B. medinura-v2).
+
+Hinweise
+  - Beim iPhone gibt es keinen Installationsdialog, nur die Anleitung über Safari "Teilen".
+  - Google Fonts werden beim ersten Online-Besuch geladen und danach zwischengespeichert.
+  - Die Daten der Nutzer (Trinkmenge, Quiz-Antworten, Stadt) liegen nur auf deren Gerät.
